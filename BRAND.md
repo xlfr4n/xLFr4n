@@ -48,9 +48,11 @@ Avoid invented usage numbers, fabricated uptime or performance figures, inflated
 ## Site map
 
 - `/` — laboratory home, projects, OSINT and methodology
-- `/status/` — public project register
+- `/proyectos/` — project register
 - `/writeups/` — technical notes and research
 - `/writeups/osint-provenance/` — first engineering note
+- `/evidencia/` — public evidence register
+- `/timeline/` — verified repository and portfolio chronology
 - `/terminal/` — interactive demo terminal
 - `/play/` — MICRODOOM playground
 - `/404.html` — custom not-found page

@@ -26,6 +26,7 @@ La idea es sencilla: enseñar proyectos y metodología con una presentación cui
 | `/` | Hero, evidencias, proyectos, stack, Writeups y contacto. |
 | `/proyectos/` | Registro de proyectos y enlaces públicos.
 | `/evidencia/` | Registro de fuentes y evidencias verificables. |
+| `/timeline/` | Cronología de creación y actividad pública registrada. |
 | `/writeups/` | Notas técnicas, laboratorios e investigaciones publicables. |
 | `/writeups/osint-provenance/` | Nota de ingeniería sobre procedencia y evidencia en xLFr4n-OSINT. |
 | `/terminal/` | Terminal interactiva de demostración; no ejecuta comandos del sistema.
@@ -62,6 +63,6 @@ node tests/microdoom-static.mjs
 
 ## Identidad
 
-La web utiliza un tema oscuro con acentos cian y verde, tipografía de sistema y detalles monoespaciados. No depende de Google Fonts. Las animaciones son decorativas y discretas; la información y los enlaces siguen teniendo prioridad.
+La web utiliza un tema oscuro con acentos cian y verde, tipografía de sistema y detalles monoespaciados. La consulta opcional de repositorios públicos es manual y no requiere token. No depende de Google Fonts. Las animaciones son decorativas y discretas; la información y los enlaces siguen teniendo prioridad.
 
 **Pruebas antes que promesas.**

@@ -11,13 +11,15 @@
       "OSINT",
       "Reconnaissance",
       "Evidence"
-    ]
+    ],
+    "created_at": "2026-10-02",
+    "last_public_push": "2026-10-22"
   },
   {
     "id": "kali-bspwm",
     "name": "Kali BSPWM",
     "category": "systems",
-    "status": "public",
+    "status": "private",
     "url": "https://github.com/xlfr4n/xLFr4n-Kali-BSPWM",
     "description": "Configuración personal de Kali Linux, escritorio y automatización.",
     "tags": [
@@ -62,6 +64,8 @@
       "Python",
       "Data",
       "Automation"
-    ]
+    ],
+    "created_at": "2026-09-25",
+    "last_public_push": "2026-11-25"
   }
 ]

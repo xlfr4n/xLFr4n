@@ -19,5 +19,41 @@
     "url": "https://profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44",
     "verified_at": "2026-11-28",
     "note": "Se verifica el enlace proporcionado; estadísticas y rango no verificados."
+  },
+  {
+    "id": "stack-burp",
+    "claim": "Burp Suite forma parte del stack declarado por el propietario.",
+    "type": "tool-declaration",
+    "source": "Declaración del propietario",
+    "url": null,
+    "verified_at": "2026-11-28",
+    "note": "No hay un writeup público asociado todavía."
+  },
+  {
+    "id": "stack-nmap",
+    "claim": "Nmap forma parte del stack declarado por el propietario.",
+    "type": "tool-declaration",
+    "source": "Declaración del propietario",
+    "url": null,
+    "verified_at": "2026-11-28",
+    "note": "No hay un informe público asociado todavía."
+  },
+  {
+    "id": "stack-wireshark",
+    "claim": "Wireshark forma parte del stack declarado por el propietario.",
+    "type": "tool-declaration",
+    "source": "Declaración del propietario",
+    "url": null,
+    "verified_at": "2026-11-28",
+    "note": "No hay un análisis público asociado todavía."
+  },
+  {
+    "id": "stack-python",
+    "claim": "Python forma parte del stack declarado y se asocia a un repositorio público.",
+    "type": "tool-declaration",
+    "source": "Declaración del propietario + repositorio público",
+    "url": "https://github.com/xlfr4n/xLFr4n-OSINT",
+    "verified_at": "2026-11-28",
+    "note": "Repositorio público vinculado; esto no equivale a certificación."
   }
 ]

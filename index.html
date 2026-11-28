@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
   <meta name="theme-color" content="#070B10">
   <meta name="description" content="xLFr4n — Bug Bounty, reconnaissance, OSINT, seguridad y desarrollo. Herramientas, proyectos y writeups documentados con evidencia." >
   <meta name="color-scheme" content="dark light">
@@ -41,7 +42,7 @@
     </header>
 
     <main id="contenido">
-      <section class="hero section-wrap" aria-labelledby="hero-title">
+      <section class="hero section-wrap" id="inicio" aria-labelledby="hero-title">
         
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy reveal">
@@ -57,24 +58,17 @@
           <div class="hero-proof"><span><i class="proof-dot"></i> Trabajo verificable</span><span><i class="proof-line"></i> Sin promesas infladas</span></div>
           <div class="hero-proof-links" aria-label="Fuentes públicas"><a href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Repositorio OSINT ↗</a><a href="./writeups/osint-provenance/">Nota técnica →</a><a href="https://profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44" target="_blank" rel="noopener noreferrer">Perfil HTB ↗</a></div>
         </div>
-
-      </section>
-
-
-
-      <section class="about-section" id="sobre-mi" aria-labelledby="about-title">
-        <div class="about-grid section-wrap">
-          <div class="about-copy reveal">
-            <div class="eyebrow">SOBRE MÍ <span class="eyebrow-sep">/</span> SECURITY RESEARCH</div>
-            <h2 id="about-title">Curiosidad técnica.<br><span class="text-gradient">Mentalidad ofensiva.</span></h2>
-            <p>Soy xLFr4n. Me centro en aprender construyendo: Linux, automatización, OSINT y seguridad aplicada. Mi interés por Bug Bounty empieza por un buen reconocimiento, una hipótesis bien planteada y evidencia que otra persona pueda revisar.</p>
-            <p>Trabajo dentro de laboratorios y programas con autorización, respetando siempre el scope y las reglas de divulgación. Prefiero documentar una observación honesta antes que vender un hallazgo que no he demostrado.</p>
-            <div class="about-tags"><span>Reconnaissance</span><span>OSINT</span><span>Bug Bounty</span><span>Evidence-led</span></div>
-          </div>
+        <aside class="hero-profile reveal" aria-label="Perfil de investigación">
+          <div class="hero-profile-top"><span class="project-type">PROFILE / RESEARCH INTERESTS</span><span class="hero-profile-indicator"><i></i> LAB PERSONAL</span></div>
+          <p>Aprender construyendo: Linux, automatización, OSINT y seguridad aplicada. Trabajo en laboratorios y programas autorizados, respetando scope y divulgación responsable.</p>
+          <div class="about-tags"><span>Reconnaissance</span><span>OSINT</span><span>Bug Bounty</span><span>Evidence-led</span></div>
           <a class="htb-badge reveal" href="https://profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil público de Hack The Box"><span class="htb-wordmark" aria-hidden="true">HTB</span><span class="htb-details"><small>HACK THE BOX <i>/ PUBLIC PROFILE</i></small><span class="htb-level-label">Perfil público enlazado</span><b class="htb-rank">Nivel y rango pendientes de verificación</b></span><span class="htb-arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="about-evidence section-wrap"><span class="project-type">EVIDENCE / PUBLIC SOURCES</span><a href="./evidencia/">Consultar registro de evidencias verificables →</a></div>
+          <div class="hero-platform-status"><div><strong>HackerOne</strong><span>Perfil pendiente de configurar</span></div><div><strong>Bugcrowd</strong><span>Perfil pendiente de configurar</span></div></div>
+          <a class="hero-evidence-link" href="./evidencia/">Ver registro de evidencias →</a>
+        </aside>
       </section>
+
+
 
       <section class="section-wrap projects-section" id="proyectos" aria-labelledby="projects-title">
         <div class="section-heading reveal">
@@ -100,7 +94,7 @@
           <article class="project-card reveal" data-category="systems" data-tags="linux kali bspwm shell desktop">
             <div class="project-card-top"><span class="project-index">02 / SYSTEMS</span><span class="project-state"><i></i> PÚBLICO</span></div>
             <div class="project-visual linux-visual" aria-hidden="true"><div class="linux-window"><div class="linux-bar"><i></i><i></i><i></i><span>~/workspace</span></div><div class="linux-code"><b>$</b> neofetch<br><span>OS:</span> Kali Linux<br><span>WM:</span> bspwm<br><span>MODE:</span> focused<span class="mini-cursor">_</span></div></div><span class="visual-orbit"></span></div>
-            <div class="project-content"><span class="project-icon" aria-hidden="true">λ</span><div class="project-type">LINUX / DESKTOP ENVIRONMENT</div><h3>Kali BSPWM</h3><p>Entorno personal de trabajo en Kali Linux: configuración, escritorio, terminal, scripts y documentación para un flujo reproducible.</p><div class="tag-list"><button type="button" data-tag="linux" aria-pressed="false">Linux</button><button type="button" data-tag="bspwm" aria-pressed="false">BSPWM</button><button type="button" data-tag="shell" aria-pressed="false">Shell</button></div><div class="project-links"><a href="https://github.com/xlfr4n/xLFr4n-Kali-BSPWM" target="_blank" rel="noopener noreferrer">Repo GitHub <span>↗</span></a></div></div>
+            <div class="project-content"><span class="project-icon" aria-hidden="true">λ</span><div class="project-type">LINUX / DESKTOP ENVIRONMENT</div><h3>Kali BSPWM</h3><p>Entorno personal de trabajo en Kali Linux: configuración, escritorio, terminal, scripts y documentación para un flujo reproducible.</p><div class="tag-list"><button type="button" data-tag="linux" aria-pressed="false">Linux</button><button type="button" data-tag="bspwm" aria-pressed="false">BSPWM</button><button type="button" data-tag="shell" aria-pressed="false">Shell</button></div><div class="project-links"><a href="https://github.com/xlfr4n/xLFr4n-Kali-BSPWM" target="_blank" rel="noopener noreferrer">Repositorio privado <span>↗</span></a></div></div>
           </article>
           <article class="project-card reveal" data-category="software" data-tags="nextjs typescript web fmcp">
             <div class="project-card-top"><span class="project-index">03 / SOFTWARE</span><span class="project-state"><i></i> WEB</span></div>
@@ -139,10 +133,10 @@
           <p>Herramientas para reconocimiento, inspección de tráfico y validación técnica en entornos autorizados.</p>
         </div>
         <div class="stack-grid">
-          <article class="stack-item reveal"><span class="stack-icon burp" aria-hidden="true">B</span><div><h3>Burp Suite</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">WEB</span></article>
-          <article class="stack-item reveal"><span class="stack-icon nmap" aria-hidden="true">N</span><div><h3>Nmap</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">RECON</span></article>
-          <article class="stack-item reveal"><span class="stack-icon wireshark" aria-hidden="true">◈</span><div><h3>Wireshark</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">NETWORK</span></article>
-          <article class="stack-item reveal"><span class="stack-icon python" aria-hidden="true">Py</span><div><h3>Python</h3><p>Automatización aplicada en xLFr4n-OSINT</p><a href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Ver evidencia ↗</a></div><span class="stack-type">CODE</span></article>
+          <article class="stack-item reveal"><span class="stack-icon burp" aria-hidden="true">B</span><div><h3>Burp Suite</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">WEB</span><a class="stack-evidence" href="./evidencia/#stack-burp">Trazabilidad →</a></article>
+          <article class="stack-item reveal"><span class="stack-icon nmap" aria-hidden="true">N</span><div><h3>Nmap</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">RECON</span><a class="stack-evidence" href="./evidencia/#stack-nmap">Trazabilidad →</a></article>
+          <article class="stack-item reveal"><span class="stack-icon wireshark" aria-hidden="true">◈</span><div><h3>Wireshark</h3><p>Documentación práctica pendiente de publicar</p></div><span class="stack-type">NETWORK</span><a class="stack-evidence" href="./evidencia/#stack-wireshark">Trazabilidad →</a></article>
+          <article class="stack-item reveal"><span class="stack-icon python" aria-hidden="true">Py</span><div><h3>Python</h3><p>Automatización aplicada en xLFr4n-OSINT</p><a href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Ver evidencia ↗</a></div><span class="stack-type">CODE</span><a class="stack-evidence" href="./evidencia/#stack-python">Trazabilidad →</a></article>
         </div>
       </section>
 

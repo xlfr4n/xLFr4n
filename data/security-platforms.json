@@ -1,0 +1,12 @@
+{
+  "hackerone": {
+    "profile_url": null,
+    "username": null,
+    "enabled": false
+  },
+  "bugcrowd": {
+    "profile_url": null,
+    "username": null,
+    "enabled": false
+  }
+}
