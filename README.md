@@ -4,7 +4,7 @@
 
 **Construyo, investigo y compruebo.**
 
-[![Website](https://img.shields.io/badge/WEB-EXPLORAR-4FD8E8?style=for-the-badge&labelColor=101620)](https://xlfr4n.github.io/xLFr4n/)
+[![Website](https://img.shields.io/badge/WEB-EXPLORAR-4FD8E8?style=for-the-badge&labelColor=101620)](https://xlfr4n.github.io/)
 [![GitHub](https://img.shields.io/badge/GITHUB-REPOSITORIOS-252A34?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xlfr4n?tab=repositories)
 
 Security Research · Bug Bounty · Reconnaissance · OSINT · Desarrollo
@@ -15,11 +15,11 @@ Security Research · Bug Bounty · Reconnaissance · OSINT · Desarrollo
 
 ## El laboratorio
 
-Este repositorio contiene la web personal de xLFr4n, publicada con GitHub Pages. Es un sitio estático construido con HTML, CSS y JavaScript, sin frameworks de ejecución ni servicios externos necesarios para mostrar el contenido principal.
+Este repositorio conserva el código fuente de la versión anterior del portfolio de xLFr4n. La versión activa se publica en [xlfr4n.github.io](https://xlfr4n.github.io/). El repositorio permanece público para mantener este README como presentación del perfil de GitHub.
 
 La idea es sencilla: enseñar proyectos y metodología con una presentación cuidada, manteniendo las afirmaciones técnicas verificables y dejando claro qué es público, qué es una demostración y qué sigue siendo un experimento.
 
-## Secciones
+## Secciones del archivo
 
 | Ruta | Contenido |
 | --- | --- |
@@ -42,11 +42,11 @@ No se requiere compilación. Desde la raíz del repositorio:
 python -m http.server 8000
 ```
 
-Abre `http://localhost:8000/xLFr4n/` si sirves el directorio padre, o `http://localhost:8000/` si sirves directamente esta carpeta.
+Abre `http://localhost:8000/` si sirves directamente esta carpeta.
 
 ## Comprobaciones
 
-La validación de GitHub Pages comprueba la presencia de las páginas esenciales y los enlaces locales antes del despliegue. También se mantienen pruebas estáticas de MICRODOOM y una comprobación rápida de la estructura del sitio:
+El proyecto conserva pruebas estáticas de MICRODOOM y una comprobación rápida de la estructura del sitio:
 
 ```bash
 node tests/site-smoke.mjs
