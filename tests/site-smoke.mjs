@@ -38,3 +38,8 @@ assert.ok(home.includes('data-tag="python"'), 'Python must use the technology ta
 assert.ok(read('evidencia/index.html').includes('Registro de'), 'evidence register route must exist');
 assert.ok(read('feed.xml').includes('<feed'), 'Atom feed must exist');
 assert.ok(read('data/htb.json').includes('profile.hackthebox.com'), 'HTB profile must be stored as structured data');
+
+assert.ok(home.includes('id="project-search"'), 'project search control must exist');
+assert.ok(writeups.includes('id="writeup-search"') && writeups.includes('data-writeup-filter'), 'writeup search and filters must exist');
+assert.ok(js.includes('command-dialog') && js.includes('Ctrl') === false && js.includes('openPalette'), 'global command palette must be implemented');
+assert.ok(js.includes('history.replaceState') && js.includes('filter='), 'project filters must persist in the URL hash');

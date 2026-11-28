@@ -77,3 +77,23 @@ h1,h2,h3{font-family:var(--mono)}
 
 /* Reduced-motion portfolio hero: no fake console states or animated network. */
 .hero-proof-panel{transform:none!important}
+
+/* Search controls and accessible command palette. */
+.project-search{min-width:190px;max-width:260px;width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:5px;background:var(--panel);color:var(--text);font:10px var(--mono)}
+.project-search:focus-visible,.command-input:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px}
+.project-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.writeup-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.writeup-toolbar .project-search{max-width:100%}
+.command-open{min-height:38px;padding:0 12px;border:1px solid var(--line-strong);border-radius:5px;background:transparent;color:var(--text);font:10px var(--mono);cursor:pointer}
+.command-dialog{width:min(620px,calc(100% - 28px));max-width:620px;padding:0;border:1px solid var(--line-strong);border-radius:10px;background:#0D141C;color:#E8EEF4;box-shadow:0 28px 90px rgba(0,0,0,.65)}
+.command-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.command-panel{padding:22px}
+.command-panel h2{margin:0 0 14px;font:600 16px var(--mono)}
+.command-input{width:100%;padding:13px;border:1px solid rgba(79,216,232,.4);border-radius:5px;background:#070B10;color:#E8EEF4;font:12px var(--mono)}
+.command-results{display:grid;gap:4px;max-height:48vh;overflow:auto;margin-top:12px}
+.command-result{display:block;padding:10px 12px;border:1px solid transparent;border-radius:4px;color:#c7d4df;font:11px var(--mono)}
+.command-result:hover,.command-result:focus-visible{border-color:rgba(79,216,232,.4);background:rgba(79,216,232,.08);color:#fff}
+.command-empty{padding:12px;color:#8A97A6;font:11px var(--mono)}
+.command-close{margin-top:14px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font:10px var(--mono);cursor:pointer}
+@media(max-width:720px){.project-search{max-width:100%;min-width:0}.project-toolbar{align-items:stretch;flex-direction:column}.command-open{min-height:36px}.command-panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.command-dialog::backdrop{backdrop-filter:none}}

@@ -73,17 +73,21 @@
   const count = doc.querySelector('#project-count');
   const empty = doc.querySelector('#empty-projects');
   const tagFilters = [...doc.querySelectorAll('.tag-list [data-tag]')];
+  const projectSearch = doc.querySelector("#project-search");
+  let activeFilter = "all", activeMode = "category";
   const cards = projectGrid ? [...projectGrid.querySelectorAll('.project-card')] : [];
   const filterButtons = [...doc.querySelectorAll('.filter-chip[data-filter]')];
   if (projectGrid && cards.length) {
-    const applyFilter = (filter, mode = 'category') => {
+    const applyFilter = (filter, mode = 'category', updateHash = true) => {
+      activeFilter = filter; activeMode = mode;
+      const query = (projectSearch?.value || '').trim().toLowerCase();
       let visible = 0;
       cards.forEach((card) => {
         const category = card.dataset.category || '';
         const tags = (card.dataset.tags || '').toLowerCase().split(/\s+/);
-        const match = mode === 'tag'
-          ? tags.includes(filter.toLowerCase())
-          : filter === 'all' || category === filter;
+        const filterMatch = mode === 'tag' ? tags.includes(filter.toLowerCase()) : filter === 'all' || category === filter;
+        const searchMatch = !query || card.textContent.toLowerCase().includes(query) || tags.some((tag) => tag.includes(query));
+        const match = filterMatch && searchMatch;
         card.hidden = !match;
         if (match) visible += 1;
       });
@@ -99,8 +103,12 @@
       });
       if (count) count.textContent = `${visible} ${visible === 1 ? 'proyecto' : 'proyectos'}`;
       if (empty) empty.hidden = visible !== 0;
+      if (updateHash) history.replaceState(null, '', '#filter=' + encodeURIComponent(mode + ':' + filter));
     };
     filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all')));
+    projectSearch?.addEventListener('input', () => applyFilter(activeFilter, activeMode));
+    const savedFilter = new URLSearchParams(location.hash.slice(1)).get('filter');
+    if (savedFilter) { const [mode, filter] = savedFilter.split(':'); if (['category','tag'].includes(mode) && filter) applyFilter(filter, mode, false); }
     tagFilters.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.tag || '', 'tag')));
   }
 
@@ -165,11 +173,126 @@
     }
   }));
 
+
+  // Client-side writeup search and category filters.
+  const writeupCards = [...doc.querySelectorAll('[data-writeup]')];
+  const writeupSearch = doc.querySelector('#writeup-search');
+  const writeupFilters = [...doc.querySelectorAll('[data-writeup-filter]')];
+  let writeupCategory = 'all';
+  const filterWriteups = () => {
+    const query = (writeupSearch?.value || '').trim().toLowerCase();
+    let visible = 0;
+    writeupCards.forEach((card) => {
+      const categoryMatch = writeupCategory === 'all' || card.dataset.category === writeupCategory;
+      const searchMatch = !query || (card.dataset.search + ' ' + card.textContent).toLowerCase().includes(query);
+      card.hidden = !(categoryMatch && searchMatch);
+      if (!card.hidden) visible += 1;
+    });
+    writeupFilters.forEach((button) => {
+      const active = button.dataset.writeupFilter === writeupCategory;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    const countNode = doc.querySelector('#writeup-count');
+    if (countNode) countNode.textContent = String(visible) + (visible === 1 ? ' publicación' : ' publicaciones');
+  };
+  writeupFilters.forEach((button) => button.addEventListener('click', () => { writeupCategory = button.dataset.writeupFilter || 'all'; filterWriteups(); }));
+  writeupSearch?.addEventListener('input', filterWriteups);
+
   const articleBody=doc.querySelector('.article-body');
   if(articleBody){
     const words=articleBody.textContent.trim().split(/\s+/).filter(Boolean).length;
     const minutes=Math.max(1,Math.ceil(words/220));
     doc.querySelectorAll('[data-reading-time]').forEach((node)=>{node.textContent=minutes+' min de lectura';});
   }
+
+
+  // Lightweight global command palette. Content is derived from existing local links.
+  const siteHeader = doc.querySelector('.site-header');
+  if (siteHeader) {
+    const openPaletteButton = doc.createElement('button');
+    openPaletteButton.type = 'button';
+    openPaletteButton.className = 'command-open';
+    openPaletteButton.textContent = '⌘K';
+    openPaletteButton.setAttribute('aria-label', 'Abrir búsqueda global');
+    siteHeader.insertBefore(openPaletteButton, siteHeader.querySelector('.header-cta'));
+    const dialog = doc.createElement('dialog');
+    dialog.className = 'command-dialog';
+    dialog.setAttribute('aria-labelledby', 'command-title');
+    const panel = doc.createElement('div');
+    panel.className = 'command-panel';
+    const title = doc.createElement('h2');
+    title.id = 'command-title';
+    title.textContent = 'Buscar en xLFr4n';
+    const input = doc.createElement('input');
+    input.type = 'search';
+    input.className = 'command-input';
+    input.placeholder = 'Proyectos, writeups o secciones…';
+    input.setAttribute('aria-label', 'Buscar en el sitio');
+    const results = doc.createElement('div');
+    results.className = 'command-results';
+    results.setAttribute('role', 'listbox');
+    const close = doc.createElement('button');
+    close.type = 'button';
+    close.className = 'command-close';
+    close.textContent = 'Cerrar · Esc';
+    panel.append(title, input, results, close);
+    dialog.append(panel);
+    doc.body.append(dialog);
+    const entries = [];
+    doc.querySelectorAll('.project-card, .research-card, .primary-nav a, .footer-links a').forEach((node) => {
+      const link = node.matches('a') ? node : node.querySelector('a');
+      const label = node.matches('a') ? node.textContent.trim() : (node.querySelector('h3')?.textContent || node.querySelector('h2')?.textContent || '').trim();
+      if (!link || !label || !link.getAttribute('href')) return;
+      entries.push({ label, href: link.getAttribute('href'), keywords: node.textContent.toLowerCase() });
+    });
+    const renderResults = () => {
+      const query = input.value.trim().toLowerCase();
+      results.replaceChildren();
+      entries.filter((entry) => !query || (entry.label + ' ' + entry.keywords).toLowerCase().includes(query)).slice(0, 12).forEach((entry) => {
+        const link = doc.createElement('a');
+        link.className = 'command-result';
+        link.href = entry.href;
+        link.setAttribute('role', 'option');
+        link.textContent = entry.label;
+        results.append(link);
+      });
+      if (!results.childElementCount) {
+        const empty = doc.createElement('p');
+        empty.className = 'command-empty';
+        empty.textContent = 'No se encontraron resultados.';
+        results.append(empty);
+      }
+    };
+    const openPalette = () => {
+      if (!dialog.open) dialog.showModal();
+      renderResults();
+      input.focus();
+    };
+    openPaletteButton.addEventListener('click', openPalette);
+    close.addEventListener('click', () => dialog.close());
+    input.addEventListener('input', renderResults);
+    results.addEventListener('click', (event) => {
+      if (event.target.closest('a')) dialog.close();
+    });
+    doc.addEventListener('keydown', (event) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(doc.activeElement?.tagName || '');
+      if ((event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) || (event.key === '/' && !typing)) {
+        event.preventDefault();
+        openPalette();
+      }
+      if (event.key === 'Tab' && dialog.open) {
+        const focusable = [...dialog.querySelectorAll('input,button,a[href]')].filter((el) => !el.disabled);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && doc.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && doc.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  }
+
+  // Search and hash-persisted category/tag filters for project cards.
+  const projectSearch = doc.querySelector('#project-search');
 
 })();
