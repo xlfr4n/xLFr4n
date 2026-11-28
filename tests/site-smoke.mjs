@@ -7,6 +7,7 @@ const css = read('assets/xlfr4n.css');
 const js = read('assets/xlfr4n.js');
 const writeups = read('writeups/index.html');
 const article = read('writeups/osint-provenance/index.html');
+const reportTemplate = read('writeups/template/index.html');
 const terminal = read('terminal/index.html');
 const terminalJs = read('terminal/terminal.js');
 const status = read('status/index.html');
@@ -71,3 +72,6 @@ assert.ok(!home.includes('Bildu8') && !projectsPage.includes('Bildu8') && !evide
 assert.ok(status.includes('../proyectos/') && status.includes('noindex'), 'legacy project route must redirect to /proyectos/');
 assert.ok(projectsData.includes('"status": "private"') || projectsData.includes('"status":"private"'), 'private Kali repository must be marked private in shared data');
 for (const [path,html] of [['index.html',home],['proyectos/index.html',projectsPage],['evidencia/index.html',evidencePage],['timeline/index.html',timelinePage],['writeups/index.html',writeups],['writeups/osint-provenance/index.html',article],['terminal/index.html',terminal],['play/index.html',play],['404.html',errorPage]]) assert.ok(html.includes('Content-Security-Policy'), 'CSP must exist on '+path);
+
+assert.ok(reportTemplate.includes('Scope') && reportTemplate.includes('Evidencia saneada') && reportTemplate.includes('Limitaciones') && reportTemplate.includes('Mitigación'), 'professional report template must cover scope, evidence, limitations and remediation');
+assert.ok(writeups.includes('./template/'), 'writeups index must link to the report template');

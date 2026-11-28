@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B10">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Plantilla reutilizable para informes técnicos de xLFr4n: alcance, metodología, evidencia saneada, impacto, limitaciones y mitigación.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://xlfr4n.github.io/xLFr4n/writeups/template/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Plantilla de informe técnico — xLFr4n">
+  <meta property="og:description" content="Estructura de publicación responsable y basada en evidencia.">
+  <meta property="og:url" content="https://xlfr4n.github.io/xLFr4n/writeups/template/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <script src="../../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/xlfr4n.css">
+  <link rel="stylesheet" href="../../assets/article.css">
+  <title>Plantilla de informe técnico — xLFr4n</title>
+</head>
+<body class="writeups-page">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="site-shell">
+<header class="site-header">
+  <a class="brand" href="../../" aria-label="xLFr4n, inicio"><span class="brand-mark">x<span>⚡</span></span><span class="brand-name">xLFr4n<span class="brand-sub">SECURITY RESEARCH LAB</span></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir navegación"><span></span><span></span></button>
+  <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal"><a href="../../#inicio">Inicio</a><a href="../../proyectos/">Proyectos</a><a href="../../evidencia/">Evidencia</a><a href="../" aria-current="page">Writeups</a><a href="../../timeline/">Timeline</a><a href="../../terminal/">Lab</a></nav>
+  <a class="header-cta" href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</header>
+<main id="contenido" class="section-wrap">
+  <header class="article-head">
+    <div class="article-kicker">DOCUMENTATION TEMPLATE <span>/</span> TECHNICAL REPORT</div>
+    <h1>Plantilla de <span class="text-gradient">informe técnico.</span></h1>
+    <p class="article-deck">Estructura reutilizable para documentar investigación, prácticas de laboratorio o vulnerabilidades divulgables. Sustituye cada campo entre corchetes y elimina las secciones que no procedan; no publiques hipótesis como hechos.</p>
+    <div class="article-meta"><span>ENGINEERING NOTES</span><span>LAB REPORTS</span><span>VULNERABILITY RESEARCH</span></div>
+  </header>
+  <div class="article-layout">
+    <aside class="article-toc" aria-label="Índice del informe"><strong>SECCIONES</strong><a href="#metadata">Metadata</a><a href="#summary">Resumen</a><a href="#scope">Alcance</a><a href="#method">Metodología</a><a href="#findings">Hallazgos</a><a href="#evidence">Evidencia</a><a href="#impact">Impacto</a><a href="#limits">Limitaciones</a><a href="#remediation">Mitigación</a><a href="#references">Referencias</a></aside>
+    <article class="article-body">
+      <div class="article-callout">Regla editorial: publica solo objetivos autorizados, evidencia saneada y conclusiones reproducibles. Respeta las condiciones de disclosure del programa. No incluyas credenciales, tokens, datos personales ni información de terceros.</div>
+      <h2 id="metadata">01 / Metadata</h2>
+      <ul><li><strong>Título:</strong> [Nombre preciso del informe]</li><li><strong>Categoría:</strong> [Engineering Notes | Lab Reports | Vulnerability Research]</li><li><strong>Estado:</strong> [Laboratorio | Divulgado | Retirado]</li><li><strong>Fecha:</strong> [AAAA-MM-DD]</li><li><strong>Versión:</strong> [v1.0]</li><li><strong>Autor:</strong> [Autor / alias]</li><li><strong>Referencia:</strong> [ID de informe o enlace permitido]</li></ul>
+      <h2 id="summary">02 / Resumen ejecutivo</h2>
+      <p>[Describe el objetivo, qué se investigó, el resultado demostrado y su relevancia en 3–5 frases. Si no se confirmó una vulnerabilidad, dilo explícitamente.]</p>
+      <h2 id="scope">03 / Alcance y autorización</h2>
+      <ul><li><strong>Entorno:</strong> [Laboratorio propio / programa autorizado]</li><li><strong>Objetivos incluidos:</strong> [Dominios, máquinas o componentes permitidos]</li><li><strong>Fuera de alcance:</strong> [Límites relevantes]</li><li><strong>Reglas aplicables:</strong> [Scope, rate limits, disclosure y restricciones]</li></ul>
+      <h2 id="method">04 / Metodología</h2>
+      <ol><li>[Preparación y contexto]</li><li>[Técnica o procedimiento utilizado]</li><li>[Pasos mínimos para reproducir en un entorno autorizado]</li><li>[Validación independiente y controles realizados]</li></ol>
+      <h2 id="findings">05 / Hallazgos</h2>
+      <p>[Describe observaciones sin elevarlas automáticamente a vulnerabilidades. Si corresponde, indica identificador, severidad justificada, componente afectado y estado de validación.]</p>
+      <h2 id="evidence">06 / Evidencia saneada y procedencia</h2>
+      <ul><li><strong>Artefacto:</strong> [Nombre o identificador]</li><li><strong>Origen:</strong> [Fuente autorizada]</li><li><strong>Fecha/hora:</strong> [Timestamp con zona horaria]</li><li><strong>Integridad:</strong> [Hash SHA-256 cuando proceda]</li><li><strong>Redacción:</strong> [Datos sensibles eliminados y motivo]</li></ul>
+      <h2 id="impact">07 / Impacto demostrado</h2>
+      <p>[Explica únicamente el impacto que hayas reproducido. Separa el impacto observado del impacto potencial y evita extrapolaciones.]</p>
+      <h2 id="limits">08 / Limitaciones y supuestos</h2>
+      <p>[Indica qué no se probó, qué depende del entorno, falsos positivos posibles, incertidumbres y restricciones del análisis.]</p>
+      <h2 id="remediation">09 / Mitigación y seguimiento</h2>
+      <p>[Recomendaciones proporcionadas, controles compensatorios, estado de corrección y pasos de retest si se dispone de autorización.]</p>
+      <h2 id="references">10 / Referencias</h2>
+      <ul><li>[Documentación oficial / estándar / advisory]</li><li>[Commit, versión o fuente pública]</li><li>[Disclosure permitido o referencia pública, si existe]</li></ul>
+      <div class="article-callout">Antes de publicar: verifica enlaces y fechas, elimina datos sensibles, comprueba los permisos de divulgación y revisa que cada afirmación esté respaldada por evidencia.</div>
+      <div class="article-footer"><a href="../">← Volver a Writeups</a><a href="https://github.com/xlfr4n/xLFr4n" target="_blank" rel="noopener noreferrer">Repositorio del portfolio ↗</a></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer section-wrap"><a class="footer-brand" href="../../">⚡ xLFr4n</a><p>Documentar lo que se puede demostrar.</p><div class="footer-links"><a href="../../proyectos/">Proyectos</a><a href="../../evidencia/">Evidencia</a><a href="../">Writeups</a><a href="../../timeline/">Timeline</a><a href="../../terminal/">Lab</a></div></footer>
+</div>
+<script src="../../assets/xlfr4n.js" defer></script>
+</body>
+</html>
