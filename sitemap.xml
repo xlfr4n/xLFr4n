@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://xlfr4n.github.io/xLFr4n/</loc></url>
-  <url><loc>https://xlfr4n.github.io/xLFr4n/status/</loc></url>
+  <url><loc>https://xlfr4n.github.io/xLFr4n/proyectos/</loc></url>
   <url><loc>https://xlfr4n.github.io/xLFr4n/terminal/</loc></url>
   <url><loc>https://xlfr4n.github.io/xLFr4n/writeups/</loc></url>
   <url><loc>https://xlfr4n.github.io/xLFr4n/writeups/osint-provenance/</loc></url>
   <url><loc>https://xlfr4n.github.io/xLFr4n/play/</loc></url>
+  <url><loc>https://xlfr4n.github.io/xLFr4n/evidencia/</loc></url>
 </urlset>

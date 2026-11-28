@@ -1,0 +1,4 @@
+Contact: https://github.com/xlfr4n/xLFr4n/security/advisories/new
+Expires: 2027-11-28T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://xlfr4n.github.io/xLFr4n/.well-known/security.txt

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "xlfr4n-osint",
+    "name": "xLFr4n-OSINT",
+    "category": "security",
+    "status": "public",
+    "url": "https://github.com/xlfr4n/xLFr4n-OSINT",
+    "description": "Herramienta OSINT para apoyar reconnaissance con fuentes públicas, observaciones normalizadas y procedencia revisable.",
+    "tags": [
+      "Python",
+      "OSINT",
+      "Reconnaissance",
+      "Evidence"
+    ]
+  },
+  {
+    "id": "kali-bspwm",
+    "name": "Kali BSPWM",
+    "category": "systems",
+    "status": "public",
+    "url": "https://github.com/xlfr4n/xLFr4n-Kali-BSPWM",
+    "description": "Configuración personal de Kali Linux, escritorio y automatización.",
+    "tags": [
+      "Linux",
+      "BSPWM",
+      "Shell"
+    ]
+  },
+  {
+    "id": "fmcp-labs",
+    "name": "FMCP Labs",
+    "category": "engineering",
+    "status": "public",
+    "url": "https://www.fmcplabs.com/",
+    "description": "Proyecto independiente de desarrollo y productos digitales.",
+    "tags": [
+      "Web",
+      "Engineering"
+    ]
+  },
+  {
+    "id": "microdoom",
+    "name": "MICRODOOM",
+    "category": "experiments",
+    "status": "demo",
+    "url": "../play/",
+    "description": "Experimento jugable para navegador.",
+    "tags": [
+      "JavaScript",
+      "Canvas",
+      "Game dev"
+    ]
+  },
+  {
+    "id": "habbo-furni-radar",
+    "name": "Habbo Furni Radar",
+    "category": "engineering",
+    "status": "public",
+    "url": "https://github.com/xlfr4n/xLFr4n-Habbo-Furni-Radar",
+    "description": "Proyecto de datos y automatización para Habbo Collectibles.",
+    "tags": [
+      "Python",
+      "Data",
+      "Automation"
+    ]
+  }
+]

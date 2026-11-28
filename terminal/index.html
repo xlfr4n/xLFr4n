@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0f"><meta name="description" content="Terminal interactiva de xLFr4n. Explora proyectos, metodología y pequeñas capas ocultas del laboratorio."><link rel="canonical" href="https://xlfr4n.github.io/xLFr4n/terminal/"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/xlfr4n.css"><title>Terminal interactiva — xLFr4n</title></head>
-<body><a class="skip-link" href="#out">Saltar a la terminal</a><div class="shell"><header class="nav"><a class="brand" href="../"><span class="sig">⚡</span> xLFr4n // TERMINAL</a><nav class="navlinks" aria-label="Navegación principal"><a href="../">INICIO</a><a href="../#proyectos">PROYECTOS</a><a href="../writeups/">INVESTIGACIONES</a><a href="../play/">MICRODOOM</a><a href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></nav></header>
+<body><a class="skip-link" href="#out">Saltar a la terminal</a><div class="shell"><header class="nav"><a class="brand" href="../"><span class="sig">⚡</span> xLFr4n // TERMINAL</a><nav class="navlinks" aria-label="Navegación principal"><a href="../">INICIO</a><a href="../#proyectos">PROYECTOS</a><a href="../writeups/">WRITEUPS</a><a href="../play/">MICRODOOM</a><a href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></nav></header>
 <main><section class="terminal-wrap"><div class="termbar"><span><b>xLFr4n@lab</b>:~$ terminal interactiva</span><span id="state">LISTO</span></div><div id="out" class="notranslate" role="log" aria-live="polite" aria-relevant="additions"></div><form class="termform" id="termform" autocomplete="off"><span aria-hidden="true">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe help para ver los comandos..." aria-label="Comando de terminal"><button type="submit">EJECUTAR</button></form></section>
 <div class="quick" aria-label="Comandos rápidos"><button data-cmd="help" type="button">help</button><button data-cmd="neofetch" type="button">neofetch</button><button data-cmd="labs" type="button">labs</button><button data-cmd="writeups" type="button">writeups</button><button data-cmd="bildu8" type="button">bildu8</button><button data-cmd="clear" type="button">clear</button></div><p class="prose"><strong>Atajos:</strong> ↑/↓ recupera el historial; TAB completa comandos. Prueba <strong>open osint</strong> o pregunta por el comité de calidad con <strong>bildu8</strong>.</p></main>
 <footer class="footer"><span><span class="sig">⚡</span> xLFr4n</span><span>Siempre queda otra capa por descubrir.</span><span>© <span data-year>2026</span></span></footer></div>
@@ -17,7 +17,7 @@
     labs:['SISTEMAS       xLFr4n-Kali-BSPWM','OSINT          xLFr4n-OSINT','DATOS          xLFr4n-Habbo-Furni-Radar','PRODUCTO       FMCP Labs','EXPERIMENTO    MICRODOOM','QA NO OFICIAL  Bildu8'],
     projects:['xLFr4n-Kali-BSPWM','xLFr4n-OSINT','xLFr4n-Habbo-Furni-Radar','FMCP Labs','MICRODOOM'],
     stack:['Linux · Bash · Python · JavaScript · TypeScript','HTML · CSS · Git · GitHub · Next.js','Las tecnologías listadas son herramientas utilizadas o exploradas, no certificaciones.'],
-    status:['PROJECT REGISTER → ../status/'],
+    status:['PROJECT REGISTER → ../proyectos/'],
     writeups:['FIELD NOTES → ../writeups/','Una nota publicada: procedencia y evidencia en xLFr4n-OSINT.'],
     play:['MICRODOOM → ../play/'],
     pwd:['/home/xLFr4n/lab'],
@@ -34,7 +34,7 @@
     if(command==='x'){print('⚡ XLFR4N // THERE IS ALWAYS ANOTHER LAYER.');print('Bildu8 ha solicitado una segunda revisión.');print('');return;}
     if(command.startsWith('echo ')){print(value.slice(5));print('');return;}
     if(command.startsWith('open ')){const name=command.slice(5).trim();const url=links[name];if(url){window.open(url,'_blank','noopener,noreferrer');print('abriendo → '+url);}else print('repositorio no reconocido — prueba: projects');print('');return;}
-    if(commands[command]){commands[command].forEach((line)=>print(line));if(command==='status')window.location.href='../status/';if(command==='writeups')window.location.href='../writeups/';if(command==='play')window.location.href='../play/';if(command==='github')window.open('https://github.com/xlfr4n','_blank','noopener,noreferrer');print('');state.textContent='LISTO';return;}
+    if(commands[command]){commands[command].forEach((line)=>print(line));if(command==='status')window.location.href='../proyectos/';if(command==='writeups')window.location.href='../writeups/';if(command==='play')window.location.href='../play/';if(command==='github')window.open('https://github.com/xlfr4n','_blank','noopener,noreferrer');print('');state.textContent='LISTO';return;}
     print('comando no encontrado — escribe help');print('');state.textContent='DESCONOCIDO';window.setTimeout(()=>{state.textContent='LISTO';},800);
   }
   form.addEventListener('submit',(event)=>{event.preventDefault();run(input.value);input.value='';});
