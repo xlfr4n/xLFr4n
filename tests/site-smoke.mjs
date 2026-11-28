@@ -11,6 +11,13 @@ const terminal = read('terminal/index.html');
 const terminalJs = read('terminal/terminal.js');
 const status = read('status/index.html');
 const play = read('play/index.html');
+const projectsPage = read('proyectos/index.html');
+const evidencePage = read('evidencia/index.html');
+const timelinePage = read('timeline/index.html');
+const errorPage = read('404.html');
+const platforms = read('data/security-platforms.json');
+const projectsData = read('data/projects.json');
+const githubSync = read('assets/github-public.js');
 
 for (const token of ['id="proyectos"', 'data-filter="all"', 'id="project-grid"', 'data-tag=\"python\"', './writeups/']) {
   assert.ok(home.includes(token), `home page missing ${token}`);
@@ -28,7 +35,7 @@ assert.ok(terminalJs.includes("bildu8:['"), 'terminal must expose the Bildu8 eas
 assert.ok(terminalJs.includes("writeups:['"), 'terminal must link the writeups section');
 assert.ok(read('proyectos/index.html').includes('xLFr4n-OSINT') && read('proyectos/index.html').includes('FMCP Labs'), 'project register must keep principal projects');
 assert.ok(home.includes('profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44') && !home.includes('APPRENTICE'), 'HTB must link to the public profile without unverified rank data');
-assert.ok(!home.includes('data-network') && !home.includes('data-typewriter') && home.includes('id="sobre-mi"'), 'hero must remain static and accessible');
+assert.ok(!home.includes('data-network') && !home.includes('data-typewriter') && home.includes('id="inicio"') && home.includes('hero-profile'), 'hero must remain static and include the profile panel');
 assert.ok(home.includes('id="stack"') && home.includes('id="writeups"') && home.includes('data-copy-email'), 'stack, writeups and contact CTA must be present');
 assert.ok(css.includes('.hero-network') && css.includes('.htb-badge') && css.includes('.stack-grid'), 'new design components must be styled');
 assert.ok(js.includes('xlfr4n-theme') && js.includes('navigator.clipboard'), 'theme persistence and clipboard behavior must exist');
@@ -51,3 +58,16 @@ assert.ok(article.includes('datePublished') && article.includes('dateModified'),
 assert.ok(play.includes('rel="canonical"'), 'MICRODOOM must have a canonical URL');
 
 assert.ok(read('terminal/terminal.js').includes("loadJson('../data/projects.json')") && read('terminal/terminal.js').includes("loadJson('../data/evidence.json')"), 'terminal must consume shared project and evidence data');
+
+assert.equal((home.match(/<section\\b/g) || []).length, 5, 'home must contain exactly five primary sections');
+assert.ok(home.includes('./evidencia/#stack-burp') && home.includes('./evidencia/#stack-nmap') && home.includes('./evidencia/#stack-wireshark') && home.includes('./evidencia/#stack-python'), 'stack entries must link to their evidence records');
+assert.ok(projectsPage.includes('xLFr4n-OSINT') && projectsPage.includes('REPO PRIVADO') && !projectsPage.includes('Bildu8'), 'project register must group projects and distinguish private repos');
+assert.ok(evidencePage.includes('id="stack-burp"') && evidencePage.includes('id="stack-nmap"') && evidencePage.includes('id="stack-wireshark"') && evidencePage.includes('id="stack-python"'), 'stack evidence anchors must exist');
+assert.ok(platforms.includes('"hackerone"') && platforms.includes('"bugcrowd"') && !platforms.includes('hackerone.com/') && !platforms.includes('bugcrowd.com/'), 'Bug Bounty profiles must be prepared without invented URLs');
+assert.ok(projectsPage.includes('id="github-public-load"') && githubSync.includes('api.github.com/users/xlfr4n/repos'), 'public GitHub API integration must be opt-in');
+assert.ok(timelinePage.includes('timeline-item') && read('data/timeline.json').includes('2026-10-02'), 'timeline must use dated repository sources');
+assert.ok(writeups.includes('application/atom+xml') && writeups.includes('../feed.xml'), 'writeups page must advertise the Atom feed');
+assert.ok(!home.includes('Bildu8') && !projectsPage.includes('Bildu8') && !evidencePage.includes('Bildu8') && !errorPage.includes('Bildu8'), 'Bildu8 must be visible only as a terminal easter egg');
+assert.ok(status.includes('../proyectos/') && status.includes('noindex'), 'legacy project route must redirect to /proyectos/');
+assert.ok(projectsData.includes('"status": "private"') || projectsData.includes('"status":"private"'), 'private Kali repository must be marked private in shared data');
+for (const [path,html] of [['index.html',home],['proyectos/index.html',projectsPage],['evidencia/index.html',evidencePage],['timeline/index.html',timelinePage],['writeups/index.html',writeups],['writeups/osint-provenance/index.html',article],['terminal/index.html',terminal],['play/index.html',play],['404.html',errorPage]]) assert.ok(html.includes('Content-Security-Policy'), 'CSP must exist on '+path);

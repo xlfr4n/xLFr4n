@@ -23,7 +23,7 @@ The brand describes a way of working rather than a claim of seniority:
 | Muted | `#8A97A6` | Secondary text |
 | Cyan | `#4FD8E8` | Primary accent, links and focus |
 | Cyan soft | `#4FD8E8` | Highlights |
-| Cyan | `#60A5FA` | Technical secondary accent |
+| Blue | `#60A5FA` | Technical secondary accent |
 | Green | `#3DDC97` | Positive/ready states only |
 
 The visual language should feel like a personal engineering lab: deep dark surfaces, precise spacing, restrained signal accents, monospaced metadata and subtle motion with reduced-motion support.

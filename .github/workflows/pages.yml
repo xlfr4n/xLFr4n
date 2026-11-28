@@ -34,7 +34,7 @@ jobs:
           required = [
               "README.md", "BRAND.md", "index.html", "404.html", "manifest.json",
               "robots.txt", "sitemap.xml", "assets/xlfr4n.css", "assets/xlfr4n.js",
-              "assets/icon.svg", "assets/xlfr4n-banner.svg", "status/index.html",
+              "assets/icon.svg", "assets/xlfr4n-banner.svg", "status/index.html", "proyectos/index.html", "evidencia/index.html", "timeline/index.html", "assets/github-public.js", "data/security-platforms.json", "data/timeline.json", "data/projects.json", "data/evidence.json", "data/htb.json", "feed.xml",
               "terminal/index.html", "play/index.html", "writeups/index.html",
               "writeups/osint-provenance/index.html", ".github/workflows/pages.yml",
           ]

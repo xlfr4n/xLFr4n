@@ -195,6 +195,8 @@
     });
     const countNode = doc.querySelector('#writeup-count');
     if (countNode) countNode.textContent = String(visible) + (visible === 1 ? ' publicación' : ' publicaciones');
+    const emptyNode = doc.querySelector('#writeup-empty');
+    if (emptyNode) emptyNode.hidden = visible > 0;
   };
   writeupFilters.forEach((button) => button.addEventListener('click', () => { writeupCategory = button.dataset.writeupFilter || 'all'; filterWriteups(); }));
   writeupSearch?.addEventListener('input', filterWriteups);
