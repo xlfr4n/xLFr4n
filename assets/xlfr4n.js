@@ -77,21 +77,28 @@
   const projectGrid = doc.querySelector('#project-grid');
   const count = doc.querySelector('#project-count');
   const empty = doc.querySelector('#empty-projects');
-  const tagFilters = [...doc.querySelectorAll('.tag-list [data-filter]')];
+  const tagFilters = [...doc.querySelectorAll('.tag-list [data-tag]')];
   const cards = projectGrid ? [...projectGrid.querySelectorAll('.project-card')] : [];
   const filterButtons = [...doc.querySelectorAll('.filter-chip[data-filter]')];
   if (projectGrid && cards.length) {
-    const applyFilter = (filter) => {
+    const applyFilter = (filter, mode = 'category') => {
       let visible = 0;
       cards.forEach((card) => {
         const category = card.dataset.category || '';
         const tags = (card.dataset.tags || '').toLowerCase().split(/\s+/);
-        const match = filter === 'all' || category === filter || tags.includes(filter.toLowerCase());
+        const match = mode === 'tag'
+          ? tags.includes(filter.toLowerCase())
+          : filter === 'all' || category === filter;
         card.hidden = !match;
         if (match) visible += 1;
       });
       filterButtons.forEach((button) => {
-        const active = button.dataset.filter === filter;
+        const active = mode === 'category' && button.dataset.filter === filter;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      tagFilters.forEach((button) => {
+        const active = mode === 'tag' && button.dataset.tag === filter;
         button.classList.toggle('is-active', active);
         button.setAttribute('aria-pressed', String(active));
       });
@@ -99,9 +106,7 @@
       if (empty) empty.hidden = visible !== 0;
     };
     filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all')));
-    tagFilters.forEach((button) => {
-      button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all'));
-    });
+    tagFilters.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.tag || '', 'tag')));
   }
 
   // Add a small, friendly acknowledgement to the Bildu8 easter egg from the terminal.

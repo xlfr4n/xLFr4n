@@ -10,13 +10,13 @@ const article = read('writeups/osint-provenance/index.html');
 const terminal = read('terminal/index.html');
 const status = read('status/index.html');
 
-for (const token of ['id="proyectos"', 'id="osint"', 'id="metodo"', 'data-filter="all"', 'id="project-grid"', 'data-rotator', 'Bildu8', '5 proyectos', './writeups/']) {
+for (const token of ['id="proyectos"', 'id="osint"', 'id="metodo"', 'data-filter="all"', 'id="project-grid"', 'data-rotator', 'Bildu8', '5 proyectos', 'data-tag=\"python\"', './writeups/']) {
   assert.ok(home.includes(token), `home page missing ${token}`);
 }
 for (const token of ['.menu-toggle', '.filter-chip', '.project-card[hidden]', '.osint-feature', '@media(prefers-reduced-motion:reduce)']) {
   assert.ok(css.includes(token), `stylesheet missing ${token}`);
 }
-for (const token of ['IntersectionObserver', 'aria-expanded', 'applyFilter', 'prefers-reduced-motion']) {
+for (const token of ['IntersectionObserver', 'aria-expanded', 'applyFilter', 'mode === \'tag\'', 'prefers-reduced-motion']) {
   assert.ok(js.includes(token), `site script missing ${token}`);
 }
 assert.ok(writeups.includes('NOTE_001'), 'writeups index must include its first real note');
