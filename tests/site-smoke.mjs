@@ -10,6 +10,7 @@ const article = read('writeups/osint-provenance/index.html');
 const terminal = read('terminal/index.html');
 const terminalJs = read('terminal/terminal.js');
 const status = read('status/index.html');
+const play = read('play/index.html');
 
 for (const token of ['id="proyectos"', 'data-filter="all"', 'id="project-grid"', 'data-tag=\"python\"', './writeups/']) {
   assert.ok(home.includes(token), `home page missing ${token}`);
