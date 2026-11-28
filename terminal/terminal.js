@@ -1,0 +1,40 @@
+
+(() => {
+  const out=document.querySelector('#out'),input=document.querySelector('#cmd'),form=document.querySelector('#termform'),state=document.querySelector('#state');
+  const commands={
+    help:['comandos disponibles:','  about       identidad y objetivo','  whoami      quién es xLFr4n','  neofetch    resumen del laboratorio','  labs        mapa de laboratorios','  projects    lista de repositorios','  stack       tecnologías exploradas','  status      abrir el registro de proyectos','  writeups    abrir las notas técnicas','  play        abrir MICRODOOM','  github      abrir perfil de GitHub','  open NAME   abrir un repositorio conocido','  pwd / ls    ruta y contenido virtual','  date        fecha del navegador','  clear       limpiar terminal','  secret      desbloquear una capa oculta','  x           continuar la ruta oculta'],
+    about:['xLFr4n // personal technical laboratory','','Entender → Construir → Comprobar → Automatizar → Documentar.','Pruebas antes que suposiciones. Reproducibilidad antes que magia.'],
+    whoami:['xLFr4n','software · Linux · seguridad · análisis técnico · automatización'],
+    neofetch:['       ⚡ xLFr4n','       --------------------------------','       SISTEMA   GitHub Pages','       TERMINAL  xLFr4n-web','       MÉTODO    CONSTRUIR / COMPROBAR','       ENFOQUE   sistemas · análisis · desarrollo web','                 OSINT · automatización · experimentos'],
+    labs:['SISTEMAS       xLFr4n-Kali-BSPWM','OSINT          xLFr4n-OSINT','DATOS          xLFr4n-Habbo-Furni-Radar','PRODUCTO       FMCP Labs','EXPERIMENTO    MICRODOOM','QA NO OFICIAL  Bildu8'],
+    projects:['xLFr4n-Kali-BSPWM','xLFr4n-OSINT','xLFr4n-Habbo-Furni-Radar','FMCP Labs','MICRODOOM'],
+    stack:['Linux · Bash · Python · JavaScript · TypeScript','HTML · CSS · Git · GitHub · Next.js','Las tecnologías listadas son herramientas utilizadas o exploradas, no certificaciones.'],
+    status:['PROJECT REGISTER → ../proyectos/'],
+    writeups:['FIELD NOTES → ../writeups/','Una nota publicada: procedencia y evidencia en xLFr4n-OSINT.'],
+    play:['MICRODOOM → ../play/'],
+    pwd:['/home/xLFr4n/lab'],
+    ls:['README.md  BRAND.md  index.html','status/    writeups/   terminal/   play/   assets/'],
+    date:[new Date().toString()],
+    secret:['[ CAPA OCULTA ]','','El comité de calidad ha sido convocado.','Prueba: bildu8'],
+    bildu8:['BILDU8 // COMITÉ DE CALIDAD NO OFICIAL','','Pregunta de auditoría: «¿Esto impresiona?»','Dictamen: necesito más pruebas.','Nota: la aprobación no sustituye a los tests.']
+  };
+  const links={osint:'https://github.com/xlfr4n/xLFr4n-OSINT',kali:'https://github.com/xlfr4n/xLFr4n-Kali-BSPWM',radar:'https://github.com/xlfr4n/xLFr4n-Habbo-Furni-Radar'};
+  const history=[];let historyIndex=0;
+  function print(value,kind='line-out'){const line=document.createElement('div');line.className=kind;line.textContent=value;out.appendChild(line);out.scrollTop=out.scrollHeight;}
+  function run(raw){const value=raw.trim();if(!value)return;print('$ '+value,'line-cmd');history.push(value);historyIndex=history.length;const command=value.toLowerCase();
+    if(command==='clear'){out.replaceChildren();state.textContent='LISTO';return;}
+    if(command==='x'){print('⚡ XLFR4N // THERE IS ALWAYS ANOTHER LAYER.');print('Bildu8 ha solicitado una segunda revisión.');print('');return;}
+    if(command.startsWith('echo ')){print(value.slice(5));print('');return;}
+    if(command.startsWith('open ')){const name=command.slice(5).trim();const url=links[name];if(url){window.open(url,'_blank','noopener,noreferrer');print('abriendo → '+url);}else print('repositorio no reconocido — prueba: projects');print('');return;}
+    if(commands[command]){commands[command].forEach((line)=>print(line));if(command==='status')window.location.href='../proyectos/';if(command==='writeups')window.location.href='../writeups/';if(command==='play')window.location.href='../play/';if(command==='github')window.open('https://github.com/xlfr4n','_blank','noopener,noreferrer');print('');state.textContent='LISTO';return;}
+    print('comando no encontrado — escribe help');print('');state.textContent='DESCONOCIDO';window.setTimeout(()=>{state.textContent='LISTO';},800);
+  }
+  form.addEventListener('submit',(event)=>{event.preventDefault();run(input.value);input.value='';});
+  document.querySelectorAll('[data-cmd]').forEach((button)=>button.addEventListener('click',()=>{input.value=button.dataset.cmd;input.focus();form.requestSubmit();}));
+  input.addEventListener('keydown',(event)=>{
+    if(event.key==='ArrowUp'){event.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=history[historyIndex]||'';}
+    if(event.key==='ArrowDown'){event.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);input.value=history[historyIndex]||'';}
+    if(event.key==='Tab'){event.preventDefault();const match=Object.keys(commands).concat(['clear','echo','open']).find((name)=>name.startsWith(input.value.toLowerCase())&&name!==input.value.toLowerCase());if(match)input.value=match;}
+  });
+  print('xLFr4n terminal del laboratorio personal');print('escribe help para explorar · no se ejecutan comandos del sistema','line-muted');print('');
+})();

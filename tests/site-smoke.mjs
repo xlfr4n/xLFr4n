@@ -8,6 +8,7 @@ const js = read('assets/xlfr4n.js');
 const writeups = read('writeups/index.html');
 const article = read('writeups/osint-provenance/index.html');
 const terminal = read('terminal/index.html');
+const terminalJs = read('terminal/terminal.js');
 const status = read('status/index.html');
 
 for (const token of ['id="proyectos"', 'data-filter="all"', 'id="project-grid"', 'data-tag=\"python\"', './writeups/']) {
@@ -22,8 +23,8 @@ for (const token of ['IntersectionObserver', 'aria-expanded', 'applyFilter', 'mo
 assert.ok(writeups.includes('NOTE_001'), 'writeups index must include its first real note');
 assert.ok(article.includes('provenance.source_url') && article.includes('observed_at'), 'OSINT note must document provenance fields');
 assert.ok(article.includes('No es automáticamente'), 'OSINT note must preserve the evidence/interpretation boundary');
-assert.ok(terminal.includes("bildu8:['"), 'terminal must expose the Bildu8 easter egg');
-assert.ok(terminal.includes("writeups:['"), 'terminal must link the writeups section');
+assert.ok(terminalJs.includes("bildu8:['"), 'terminal must expose the Bildu8 easter egg');
+assert.ok(terminalJs.includes("writeups:['"), 'terminal must link the writeups section');
 assert.ok(read('proyectos/index.html').includes('xLFr4n-OSINT') && read('proyectos/index.html').includes('FMCP Labs'), 'project register must keep principal projects');
 assert.ok(home.includes('profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44') && !home.includes('APPRENTICE'), 'HTB must link to the public profile without unverified rank data');
 assert.ok(!home.includes('data-network') && !home.includes('data-typewriter') && home.includes('id="sobre-mi"'), 'hero must remain static and accessible');
