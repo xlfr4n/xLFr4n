@@ -292,7 +292,4 @@
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   }
 
-  // Search and hash-persisted category/tag filters for project cards.
-  const projectSearch = doc.querySelector('#project-search');
-
 })();
