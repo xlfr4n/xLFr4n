@@ -1,1 +1,13 @@
-{"name":"xLFr4n // LAB","short_name":"xLFr4n","start_url":"./","scope":"./","display":"standalone","background_color":"#06080c","theme_color":"#06080c","description":"xlfr4n personal technical laboratory.","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "xLFr4n — Security & Development Lab",
+  "short_name": "xLFr4n",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080a0f",
+  "theme_color": "#080a0f",
+  "description": "Laboratorio personal de desarrollo, Linux, seguridad y OSINT.",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

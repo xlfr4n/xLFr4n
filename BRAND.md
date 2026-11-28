@@ -2,109 +2,59 @@
 
 > One signature. Different laboratories.
 
-## 01 — Identity
+## Identity
 
 **Name:** xLFr4n  
 **Signature:** ⚡ xLFr4n  
-**Core fields:** Cybersecurity · Full-Stack · Linux · Web3 · Automation  
-**Language style:** Spanish + English where useful  
-**Tone:** technical, direct, curious, evidence-led
+**Focus:** Software · Linux · Security Research · OSINT · Automation  
+**Tone:** technical, direct, curious, evidence-led, with the occasional dry joke.
 
-### 🇪🇸 Principio
+The brand describes a way of working rather than a claim of seniority:
 
-La marca xLFr4n representa una forma de trabajar más que un stack concreto:
+**investigar → construir → comprobar → documentar**
 
-**investigar → construir → comprobar → automatizar → documentar**
+## Visual language
 
-### 🇬🇧 Principle
-
-The xLFr4n identity is a way of working rather than a single stack:
-
-**investigate → build → verify → automate → document**
-
----
-
-## 02 — Visual language
-
-| Token | Hex | Use |
+| Token | Value | Use |
 |---|---|---|
-| xLFr4n-red | #FF3344 | primary accent / alerts / links |
-| xLFr4n-red-2 | #FF6875 | highlight / secondary accent |
-| xLFr4n-bg | #06080C | main background |
-| xLFr4n-panel | #0C1118 | cards / terminal surfaces |
-| xLFr4n-text | #F5F7FA | primary text |
-| xLFr4n-muted | #8993A1 | secondary text |
-| xLFr4n-line | #252D38 | borders / separators |
+| Background | `#080A0F` | Main canvas |
+| Panel | `#101620` | Cards and surfaces |
+| Text | `#F2F4F7` | Primary text |
+| Muted | `#929CAB` | Secondary text |
+| Red | `#FF4052` | Signals, links and focus |
+| Red soft | `#FF7180` | Highlights |
+| Cyan | `#83D7DF` | Technical secondary accent |
+| Green | `#80D9A8` | Positive/ready states only |
 
-The visual language should feel like a **personal engineering lab**: dark surfaces, precise spacing, red signal accents, monospace UI and restrained glow.
+The visual language should feel like a personal engineering lab: deep dark surfaces, precise spacing, restrained signal accents, monospaced metadata and subtle motion with reduced-motion support.
 
----
+## Interface rules
 
-## 03 — UI rules
-
-- Prefer **real information** over decorative metrics.
-- Keep important states explicit: PUBLIC REPOSITORY, EXPERIMENT, VERIFIED.
-- Use red for signal, not for every element.
-- Keep borders subtle and hierarchy strong.
-- Make mobile layouts first-class.
-- Preserve visible keyboard focus.
-- Respect prefers-reduced-motion.
-- Avoid unnecessary dependencies for static experiments.
+- Prefer real information over decorative metrics.
+- Label public repositories, experiments and private work clearly.
+- Use red as a signal, not as the color of every element.
+- Preserve keyboard navigation and visible focus.
+- Respect `prefers-reduced-motion`.
+- Keep mobile layouts first-class.
+- Avoid unnecessary dependencies and external services for static content.
 - Never present a claim as verified if it has not been checked.
 
----
+## Writing rules
 
-## 04 — Writing rules
+Prefer words such as **tested**, **reproducible**, **public**, **manual**, **documented** and **experiment** when they describe the actual state.
 
-### Do
+Avoid invented usage numbers, fabricated uptime or performance figures, inflated impact claims, vague AI wording and status labels that imply live monitoring when none exists.
 
-Use language such as:
+## Site map
 
-- verified
-- tested
-- reproducible
-- manually maintained
-- public repository
-- technical playground
+- `/` — laboratory home, projects, OSINT and methodology
+- `/status/` — public project register
+- `/writeups/` — technical notes and research
+- `/writeups/osint-provenance/` — first engineering note
+- `/terminal/` — interactive demo terminal
+- `/play/` — MICRODOOM playground
+- `/404.html` — custom not-found page
 
-### Avoid
+## Signature
 
-Claims such as:
-
-- invented usage numbers
-- invented uptime
-- fabricated performance figures
-- vague “AI-powered” filler without a concrete feature
-- status labels that imply monitoring when there is none
-
----
-
-## 05 — Signature
-
-**⚡ xLFr4n**
-
-**One signature. Different laboratories.**
-
----
-
-## 06 — Repository policy
-
-The GitHub profile should remain the **entry point**, while individual repositories keep their own technical detail.
-
-When a project is linked from the profile:
-
-1. The repository should be public or intentionally described as unavailable.
-2. The description should match what the repository actually contains.
-3. Links should point to real paths.
-4. Visual polish should never replace documentation.
-5. CI should verify what can reasonably be verified automatically.
-
----
-
-## 07 — Current interface
-
-- / → laboratory index
-- /status/ → public project register
-- /terminal/ → command-style exploration
-- /play/ → MICRODOOM playground
-- /404.html → custom fallback
+**⚡ xLFr4n — Pruebas antes que promesas.**

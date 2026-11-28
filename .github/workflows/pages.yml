@@ -30,24 +30,25 @@ jobs:
 
           root = Path(".")
           required = [
-              "README.md","BRAND.md","index.html","404.html","manifest.json",
-              "robots.txt","sitemap.xml","assets/xlfr4n.css","assets/xlfr4n.js",
-              "assets/icon.svg","assets/xlfr4n-banner.svg",
-              "status/index.html","terminal/index.html","play/index.html",
-              ".github/workflows/pages.yml",
+              "README.md", "BRAND.md", "index.html", "404.html", "manifest.json",
+              "robots.txt", "sitemap.xml", "assets/xlfr4n.css", "assets/xlfr4n.js",
+              "assets/icon.svg", "assets/xlfr4n-banner.svg", "status/index.html",
+              "terminal/index.html", "play/index.html", "writeups/index.html",
+              "writeups/osint-provenance/index.html", ".github/workflows/pages.yml",
           ]
-          missing = [p for p in required if not (root / p).is_file()]
+          missing = [path for path in required if not (root / path).is_file()]
           if missing:
               raise SystemExit("Missing required files: " + ", ".join(missing))
 
           pattern = re.compile(r"""(?:href|src)=["']([^"']+)["']""", re.I)
           html_files = list(root.rglob("*.html"))
+          checked = 0
           for file in html_files:
               source = unescape(file.read_text(encoding="utf-8"))
               for target in pattern.findall(source):
-                  if target.startswith(("http://","https://","//","/","#","mailto:","javascript:")):
+                  if target.startswith(("http://", "https://", "//", "/", "#", "mailto:", "javascript:")):
                       continue
-                  clean = target.split("#",1)[0].split("?",1)[0]
+                  clean = target.split("#", 1)[0].split("?", 1)[0]
                   if not clean:
                       continue
                   resolved = (file.parent / clean).resolve()
@@ -55,8 +56,9 @@ jobs:
                       resolved = resolved / "index.html"
                   if not resolved.is_file():
                       raise SystemExit(f"Broken local link in {file}: {target}")
+                  checked += 1
 
-          print(f"Validated {len(html_files)} HTML files and all local paths.")
+          print(f"Validated {len(html_files)} HTML pages and {checked} local paths.")
 
   deploy:
     name: Deploy to GitHub Pages

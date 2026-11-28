@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Nota técnica sobre procedencia, normalización y evidencia reproducible en xLFr4n-OSINT.">
+  <link rel="canonical" href="https://xlfr4n.github.io/xLFr4n/writeups/osint-provenance/">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/xlfr4n.css">
+  <title>De una consulta a una evidencia revisable — xLFr4n</title>
+  <style>
+    .article-head{padding:93px 0 42px;border-bottom:1px solid var(--line)}.article-kicker{display:flex;gap:10px;align-items:center;color:var(--red-soft);font:9px var(--mono);letter-spacing:.13em}.article-head h1{max-width:850px;margin:18px 0;font-size:clamp(40px,6vw,69px);line-height:1.04;letter-spacing:-.07em}.article-deck{max-width:720px;color:var(--muted);font-size:14px;line-height:1.9}.article-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--muted-2);font:9px var(--mono)}.article-layout{display:grid;grid-template-columns:190px minmax(0,760px);justify-content:space-between;gap:60px;padding-top:55px;padding-bottom:110px}.article-toc{position:sticky;top:100px;align-self:start;padding:15px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.015)}.article-toc strong{display:block;margin-bottom:10px;color:var(--red-soft);font:9px var(--mono);letter-spacing:.12em}.article-toc a{display:block;padding:6px 0;color:var(--muted);font-size:10px}.article-toc a:hover{color:#fff}.article-body{min-width:0}.article-body h2{margin:38px 0 12px;font-size:25px;line-height:1.2;letter-spacing:-.04em}.article-body h2:first-child{margin-top:0}.article-body h3{margin:25px 0 8px;font-size:16px}.article-body p,.article-body li{color:#aab4c2;font-size:12px;line-height:1.95}.article-body ul{padding-left:19px}.article-body li{padding-left:5px;margin:5px 0}.article-body code{padding:2px 5px;border:1px solid var(--line);border-radius:3px;background:#101722;color:#dfe6ef;font:10px var(--mono)}.article-callout{margin:23px 0;padding:17px 19px;border-left:2px solid var(--red);background:rgba(255,64,82,.055);color:#bac4d1;font-size:11px;line-height:1.9}.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.pipeline div{padding:14px 11px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.02)}.pipeline span{display:block;color:var(--red);font:9px var(--mono)}.pipeline b{display:block;margin-top:8px;color:#e3e8ef;font-size:10px}.pipeline small{display:block;margin-top:5px;color:var(--muted-2);font-size:8px;line-height:1.5}.article-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:45px;padding-top:20px;border-top:1px solid var(--line)}.article-footer a{color:var(--red-soft);font-size:11px}
+    @media(max-width:760px){.article-layout{grid-template-columns:1fr;gap:25px}.article-toc{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}.article-toc strong{grid-column:1/-1}.pipeline{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="site-shell">
+    <header class="site-header"><a class="brand" href="../../" aria-label="xLFr4n, inicio"><span class="brand-mark" aria-hidden="true">x<span>⚡</span></span><span class="brand-name">xLFr4n<span class="brand-sub">SECURITY & DEVELOPMENT LAB</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir navegación"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Navegación principal"><a href="../../#proyectos">Proyectos</a><a href="../../#osint">OSINT</a><a href="../" aria-current="page">Investigaciones</a><a href="../../#metodo">Método</a><a href="../../terminal/">Terminal ↗</a></nav><a class="header-cta" href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></header>
+    <main id="contenido">
+      <section class="article-head section-wrap"><div class="article-kicker">NOTE_001 <span>/</span> OSINT & ENGINEERING</div><h1>De una consulta a una <span class="text-gradient">evidencia revisable.</span></h1><p class="article-deck">Una investigación con fuentes públicas no debería acabar como una colección de resultados sin contexto. Esta nota explica una forma práctica de conservar el origen de cada observación y separar los datos de las interpretaciones.</p><div class="article-meta"><span>NOTA DE INGENIERÍA</span><span>PROYECTO: xLFr4n-OSINT</span><span>ESTADO: DOCUMENTACIÓN PÚBLICA</span></div></section>
+      <div class="article-layout section-wrap">
+        <nav class="article-toc" aria-label="En esta nota"><strong>EN ESTA NOTA</strong><a href="#problema">El problema</a><a href="#flujo">El flujo</a><a href="#procedencia">Procedencia</a><a href="#limites">Límites</a><a href="#aplicacion">Aplicación</a></nav>
+        <article class="article-body">
+          <h2 id="problema">El problema no es encontrar datos. Es conservar el contexto.</h2>
+          <p>En OSINT es fácil acumular nombres, dominios, subdominios, perfiles o referencias. Lo difícil empieza después: distinguir qué fuente devolvió cada dato, cuándo se observó, qué transformación se aplicó y qué parte es una conclusión propia.</p>
+          <p>Una captura aislada puede servir como recordatorio, pero pierde valor cuando no sabemos de dónde salió o si el dato sigue vigente. Por eso, una herramienta de investigación debería tratar la procedencia como parte del resultado, no como una nota opcional que alguien añadirá al final.</p>
+          <div class="article-callout"><strong>Principio:</strong> un resultado es una observación atribuida a una fuente. No es automáticamente una identidad confirmada, una vulnerabilidad ni una conclusión.</div>
+
+          <h2 id="flujo">Un flujo que se pueda revisar</h2>
+          <p>En xLFr4n-OSINT la arquitectura separa la ejecución de las fuentes, la normalización de hallazgos y la generación de informes. Esa separación permite incorporar proveedores sin hacer que cada uno invente su propio formato.</p>
+          <div class="pipeline" aria-label="Etapas del flujo de trabajo"><div><span>01</span><b>Fuente</b><small>Proveedor y recurso consultado</small></div><div><span>02</span><b>Observación</b><small>Resultado normalizado</small></div><div><span>03</span><b>Evidencia</b><small>Fecha, origen y huella</small></div><div><span>04</span><b>Interpretación</b><small>Hipótesis revisable</small></div></div>
+          <h3>1. Aislar el proveedor</h3>
+          <p>Cada proveedor conoce su fuente y devuelve resultados con una estructura común. La orquestación no debería depender de los detalles internos de una API o herramienta externa. Esto facilita probar adaptadores y gestionar errores sin ocultarlos.</p>
+          <h3>2. Normalizar sin borrar el origen</h3>
+          <p>Normalizar no significa homogeneizarlo todo hasta perder matices. El resultado debe conservar qué proveedor lo generó y los datos necesarios para volver a la fuente. Cuando un campo no está disponible, es preferible dejarlo desconocido a rellenarlo con una suposición.</p>
+          <h3>3. Construir informes útiles</h3>
+          <p>Un informe debería agrupar hallazgos, errores y correlaciones sin presentar los fallos de una fuente como ausencia de exposición. Una consulta que no devuelve resultados puede deberse a límites de acceso, disponibilidad o cobertura.</p>
+
+          <h2 id="procedencia">La procedencia como contrato</h2>
+          <p>La documentación de <a href="https://github.com/xlfr4n/xLFr4n-OSINT/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE.md</a> define los campos que conviene conservar cuando la fuente lo permite:</p>
+          <ul>
+            <li><code>source</code>: proveedor que produjo el resultado.</li>
+            <li><code>provenance.source_url</code>: endpoint o documento consultado.</li>
+            <li><code>provenance.retrieval_method</code>: mecanismo de obtención.</li>
+            <li><code>observed_at</code>: instante en que se observó el resultado.</li>
+            <li><code>confidence</code>: confianza declarada por el proveedor, no garantía de verdad.</li>
+            <li><code>data</code>: contenido normalizado del hallazgo.</li>
+          </ul>
+          <p>El proyecto también documenta un registro de evidencia con huellas SHA-256 del payload normalizado. Una huella ayuda a detectar cambios en el contenido que se registró, pero no demuestra por sí sola que la fuente original fuera correcta ni que el dato siga vigente.</p>
+
+          <h2 id="limites">Lo que esto no resuelve</h2>
+          <p>La trazabilidad no convierte una fuente incompleta en una fuente fiable. Tampoco resuelve automáticamente conflictos entre proveedores, atribución de identidades o falsos positivos. Esas tareas requieren revisión, contexto y, cuando corresponda, validación independiente.</p>
+          <ul>
+            <li>La disponibilidad y cobertura dependen de cada proveedor.</li>
+            <li>Los datos públicos pueden estar desactualizados o ser incorrectos.</li>
+            <li>Una correlación es una relación candidata, no una prueba definitiva.</li>
+            <li>La información personal debe minimizarse y manejarse de forma lícita.</li>
+          </ul>
+          <div class="article-callout">Una buena herramienta no elimina la incertidumbre: la hace visible para que quien investiga pueda gestionarla.</div>
+
+          <h2 id="aplicacion">Aplicación a Bug Bounty</h2>
+          <p>Este enfoque es útil durante el reconocimiento pasivo de un programa autorizado: delimitar el alcance, identificar fuentes consultadas, conservar fechas y separar observaciones de hipótesis. No sustituye la validación manual ni autoriza a probar sistemas fuera del alcance permitido.</p>
+          <p>La siguiente evolución natural es documentar casos de laboratorio concretos con alcance, metodología, evidencia saneada, impacto demostrado y limitaciones. Solo se publicarán cuando el contenido pueda compartirse sin exponer datos de terceros ni incumplir las reglas del programa.</p>
+          <div class="article-footer"><a href="../">← Volver a investigaciones</a><a href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Ver código y documentación ↗</a></div>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer section-wrap"><a class="footer-brand" href="../../"><span>⚡</span> xLFr4n</a><p>Documentar lo que se puede demostrar.</p><div class="footer-links"><a href="../../#proyectos">Proyectos</a><a href="../">Investigaciones</a><a href="../../terminal/">Terminal</a><a href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><small>© <span data-year>2026</span> xLFr4n · Hecho para aprender, no para aparentar.</small></footer>
+  </div>
+  <script src="../../assets/xlfr4n.js" defer></script>
+</body>
+</html>

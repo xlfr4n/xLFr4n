@@ -3,159 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06080c">
-  <meta name="description" content="xLFr4n: laboratorio personal de Linux, desarrollo de software, seguridad, OSINT y automatización. Proyectos reales, pruebas y experimentos.">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="xLFr4n — laboratorio personal de desarrollo, Linux, ciberseguridad y OSINT. Proyectos reales, investigación documentada y experimentos." >
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://xlfr4n.github.io/xLFr4n/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="xLFr4n — Laboratorio personal">
-  <meta property="og:description" content="Proyectos de Linux, desarrollo de software, seguridad, OSINT y automatización. Trabajo real, pruebas y experimentos.">
+  <meta property="og:title" content="xLFr4n — Security & Development Lab">
+  <meta property="og:description" content="Construyo, investigo y compruebo. Desarrollo, Linux, seguridad y OSINT.">
   <meta property="og:url" content="https://xlfr4n.github.io/xLFr4n/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./assets/xlfr4n.css">
-  <title>xLFr4n — Laboratorio personal</title>
+  <title>xLFr4n — Security & Development Lab</title>
 </head>
 <body>
-  <div class="shell">
-    <header class="nav">
-      <a class="brand" href="./" aria-label="xLFr4n, inicio"><span class="sig" aria-hidden="true">⚡</span> xLFr4n</a>
-      <nav class="navlinks" aria-label="Navegación principal">
-        <a href="./status/">PROYECTOS</a>
-        <a href="./terminal/">TERMINAL</a>
-        <a href="./play/">MICRODOOM</a>
-        <a href="https://github.com/xlfr4n?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="xLFr4n, inicio">
+        <span class="brand-mark" aria-hidden="true">x<span>⚡</span></span>
+        <span class="brand-name">xLFr4n<span class="brand-sub">SECURITY & DEVELOPMENT LAB</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir navegación"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#osint">OSINT</a>
+        <a href="./writeups/">Investigaciones</a>
+        <a href="#metodo">Método</a>
+        <a href="./terminal/">Terminal <span aria-hidden="true">↗</span></a>
       </nav>
+      <a class="header-cta" href="https://github.com/xlfr4n?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </header>
 
-    <main>
-      <section class="hero" aria-labelledby="intro-title">
-        <div>
-          <div class="eyebrow">Laboratorio personal · España</div>
-          <h1 id="intro-title">xLFr4n</h1>
-          <p class="lead">Construyo, investigo y automatizo.<br><b>Linux · Desarrollo · Seguridad · OSINT · Automatización</b></p>
-          <p class="prose">Este es mi espacio para proyectos, herramientas y pruebas técnicas. Me gusta entender por qué algo funciona —o falla—, arreglarlo con criterio y dejar el resultado documentado. No todo está terminado: los experimentos se presentan como experimentos y los proyectos, por lo que realmente hacen.</p>
-          <div class="kicker">
-            <span class="pill"><span class="dot ok"></span> Laboratorio público</span>
-            <span class="pill">Pruebas antes que promesas</span>
+    <main id="contenido">
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="status-pulse"></span> LABORATORIO PERSONAL <span class="eyebrow-sep">/</span> ESPAÑA</div>
+          <h1 id="hero-title">No me conformo<br>con que <span class="text-gradient">funcione.</span></h1>
+          <p class="hero-lead">Me interesa saber <strong>por qué funciona</strong>, dónde puede fallar y cómo demostrarlo.</p>
+          <div class="hero-specialty">Ahora mismo: <span data-rotator aria-live="off">OSINT con trazabilidad</span><span class="caret" aria-hidden="true">_</span></div>
+          <p class="hero-description">Desarrollo de software, Linux, seguridad y automatización. Un laboratorio donde las ideas se convierten en herramientas, las pruebas dejan evidencia y los experimentos se presentan como lo que son.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="./writeups/">Leer investigaciones <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="buttons">
-            <a class="button primary" href="#laboratorios">VER PROYECTOS ↓</a>
-            <a class="button" href="https://github.com/xlfr4n?tab=repositories" target="_blank" rel="noopener noreferrer">REPOSITORIOS ↗</a>
-          </div>
+          <div class="hero-proof"><span><i class="proof-dot"></i> Trabajo verificable</span><span><i class="proof-line"></i> Sin promesas infladas</span></div>
         </div>
-        <aside class="hero-panel" aria-label="Resumen del laboratorio">
-          <div class="row"><span class="kv">Perfil</span><strong>xLFr4n</strong></div>
-          <div class="row"><span class="kv">Intereses</span><b>Linux / Software</b></div>
-          <div class="row"><span class="kv">Enfoque</span><strong>Construir y comprobar</strong></div>
-          <div class="prompt"><b>$</b> investigar → entender el problema</div>
-          <div class="prompt"><b>$</b> construir → probar una solución</div>
-          <div class="prompt"><b>$</b> compartir → documentar lo útil</div>
+        <aside class="hero-console reveal" aria-label="Resumen del laboratorio">
+          <div class="console-top"><div class="window-dots"><i></i><i></i><i></i></div><span>xlfr4n@lab:~</span><span class="console-live">● LOCAL</span></div>
+          <div class="console-body">
+            <div class="console-comment"># flujo de trabajo</div>
+            <div class="console-line"><span>01</span><b>investigar</b><em>→</em><small>contexto</small></div>
+            <div class="console-line"><span>02</span><b>construir</b><em>→</em><small>solución</small></div>
+            <div class="console-line"><span>03</span><b>comprobar</b><em>→</em><small>evidencia</small></div>
+            <div class="console-line"><span>04</span><b>documentar</b><em>→</em><small>aprendizaje</small></div>
+            <div class="console-divider"></div>
+            <div class="console-output"><span class="prompt">$</span> ./make-it-useful.sh<br><span class="output-ok">✓ proceso iniciado</span><span class="console-cursor" aria-hidden="true"></span></div>
+          </div>
+          <div class="console-foot"><span>BUILD WITH INTENT</span><span>v. personal</span></div>
         </aside>
+        <div class="hero-bottom-note"><span>SCROLL PARA EXPLORAR</span><span class="scroll-track"><i></i></span></div>
       </section>
 
-      <section class="section" id="laboratorios" aria-labelledby="labs-title">
-        <div class="section-head">
-          <h2 id="labs-title">Proyectos seleccionados</h2>
-          <p>Repositorios y demos · acceso directo</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <div class="tag">LINUX / SISTEMAS</div>
-            <h3>Kali BSPWM</h3>
-            <p>Mi entorno Kali Linux: escritorio BSPWM, terminal, configuración y automatización para un flujo de trabajo cómodo y reproducible.</p>
-            <div class="meta"><span class="pill">Kali</span><span class="pill">BSPWM</span><span class="pill">Shell</span></div>
-            <a class="link" href="https://github.com/xlfr4n/xLFr4n-Kali-BSPWM" target="_blank" rel="noopener noreferrer">VER REPOSITORIO ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="tag">OSINT / INVESTIGACIÓN</div>
-            <h3>xLFr4n-OSINT</h3>
-            <p>Herramientas para organizar investigaciones con fuentes públicas, relacionar hallazgos y conservar contexto y procedencia en los informes.</p>
-            <div class="meta"><span class="pill">Fuentes públicas</span><span class="pill">Informes</span></div>
-            <a class="link" href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">VER REPOSITORIO ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="tag">DESARROLLO WEB</div>
-            <h3>DevsAI / FMCP Labs</h3>
-            <p>Plataforma web en desarrollo con Next.js, TypeScript y Supabase. Incluye producto web, herramientas, contenidos y áreas privadas.</p>
-            <div class="meta"><span class="pill">Next.js</span><span class="pill">TypeScript</span><span class="pill">Supabase</span></div>
-            <a class="link" href="https://fmcplabs.com/" target="_blank" rel="noopener noreferrer">VISITAR WEB ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="tag">DATOS / AUTOMATIZACIÓN</div>
-            <h3>Habbo Furni Radar</h3>
-            <p>Proyecto para seguir datos relacionados con Habbo y automatizar avisos y tareas de seguimiento.</p>
-            <div class="meta"><span class="pill">Datos</span><span class="pill">Automatización</span></div>
-            <a class="link" href="https://github.com/xlfr4n/xLFr4n-Habbo-Furni-Radar" target="_blank" rel="noopener noreferrer">VER REPOSITORIO ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="tag">WEB3 / DATOS</div>
-            <h3>Habbo Collectibles</h3>
-            <p>Trabajo con seguimiento de coleccionables y datos de activos digitales. La prioridad es diferenciar los datos comprobados de las estimaciones.</p>
-            <div class="meta"><span class="pill">Web3</span><span class="pill">Datos</span></div>
-            <a class="link" href="https://github.com/xlfr4n?tab=repositories" target="_blank" rel="noopener noreferrer">EXPLORAR REPOSITORIOS ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="tag">EXPERIMENTO / JUEGO WEB</div>
-            <h3>MICRODOOM</h3>
-            <p>Un pequeño FPS para navegador creado como experimento técnico. Entra, pruébalo y explora el laboratorio interactivo.</p>
-            <div class="meta"><span class="pill">Canvas</span><span class="pill">JavaScript</span></div>
-            <a class="link" href="./play/">JUGAR MICRODOOM ↗</a>
-          </article>
-        </div>
+      <section class="signal-strip" aria-label="Áreas principales">
+        <div><span>01</span> SOFTWARE ENGINEERING</div><i>✳</i><div><span>02</span> LINUX & SYSTEMS</div><i>✳</i><div><span>03</span> SECURITY RESEARCH</div><i>✳</i><div><span>04</span> OSINT & AUTOMATION</div>
       </section>
 
-      <section class="section">
-        <div class="banner">
-          <div>
-            <h3>También puedes explorar el laboratorio</h3>
-            <p>Consulta el estado de los proyectos, prueba la terminal interactiva o entra directamente al juego.</p>
+      <section class="section-wrap projects-section" id="proyectos" aria-labelledby="projects-title">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">SELECCIÓN DE TRABAJO <span class="eyebrow-sep">/</span> 01</div><h2 id="projects-title">Proyectos con <span class="text-gradient">propósito.</span></h2></div>
+          <p>No son conceptos en una diapositiva. Son repositorios, herramientas y experimentos que puedes abrir y revisar.</p>
+        </div>
+        <div class="project-toolbar reveal">
+          <div class="filter-list" role="group" aria-label="Filtrar proyectos">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-chip" type="button" data-filter="security" aria-pressed="false">Seguridad</button>
+            <button class="filter-chip" type="button" data-filter="systems" aria-pressed="false">Sistemas</button>
+            <button class="filter-chip" type="button" data-filter="software" aria-pressed="false">Desarrollo</button>
+            <button class="filter-chip" type="button" data-filter="experiments" aria-pressed="false">Experimentos</button>
           </div>
-          <div class="buttons">
-            <a class="button" href="./status/">PROYECTOS</a>
-            <a class="button" href="./terminal/">TERMINAL</a>
-            <a class="button primary" href="./play/">JUGAR</a>
+          <span class="filter-count" id="project-count" aria-live="polite">5 proyectos</span>
+        </div>
+        <div class="project-grid" id="project-grid">
+          <article class="project-card project-featured reveal" data-category="security" data-tags="python osint recon evidence reporting">
+            <div class="project-card-top"><span class="project-index">01 / SECURITY RESEARCH</span><span class="project-state"><i></i> PÚBLICO</span></div>
+            <div class="project-visual osint-visual" aria-hidden="true"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><span class="radar-node node-a"></span><span class="radar-node node-b"></span><span class="radar-node node-c"></span><span class="radar-label">SOURCE → FINDING → EVIDENCE</span></div>
+            <div class="project-content"><div class="project-type">OSINT / RECONNAISSANCE</div><h3>xLFr4n-OSINT</h3><p>Herramientas para investigar a partir de fuentes públicas, normalizar hallazgos y conservar su procedencia. Menos resultados opacos; más contexto que se pueda revisar.</p><div class="tag-list"><button type="button" data-filter="security">Python</button><button type="button" data-filter="security">OSINT</button><button type="button" data-filter="security">Evidence</button></div><div class="project-links"><a href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Repositorio <span>↗</span></a><a href="./writeups/osint-provenance/">Nota técnica <span>↗</span></a></div></div>
+          </article>
+          <article class="project-card reveal" data-category="systems" data-tags="linux kali bspwm shell desktop">
+            <div class="project-card-top"><span class="project-index">02 / SYSTEMS</span><span class="project-state"><i></i> PÚBLICO</span></div>
+            <div class="project-visual linux-visual" aria-hidden="true"><div class="linux-window"><div class="linux-bar"><i></i><i></i><i></i><span>~/workspace</span></div><div class="linux-code"><b>$</b> neofetch<br><span>OS:</span> Kali Linux<br><span>WM:</span> bspwm<br><span>MODE:</span> focused<span class="mini-cursor">_</span></div></div><span class="visual-orbit"></span></div>
+            <div class="project-content"><div class="project-type">LINUX / DESKTOP ENVIRONMENT</div><h3>Kali BSPWM</h3><p>Entorno personal de trabajo en Kali Linux: configuración, escritorio, terminal, scripts y documentación para un flujo reproducible.</p><div class="tag-list"><button type="button" data-filter="systems">Linux</button><button type="button" data-filter="systems">BSPWM</button><button type="button" data-filter="systems">Shell</button></div><div class="project-links"><a href="https://github.com/xlfr4n/xLFr4n-Kali-BSPWM" target="_blank" rel="noopener noreferrer">Repositorio <span>↗</span></a></div></div>
+          </article>
+          <article class="project-card reveal" data-category="software" data-tags="nextjs typescript web fmcp">
+            <div class="project-card-top"><span class="project-index">03 / SOFTWARE</span><span class="project-state"><i></i> WEB</span></div>
+            <div class="project-visual web-visual" aria-hidden="true"><div class="web-frame"><div class="web-frame-head"><span></span><span></span><span></span></div><div class="web-frame-content"><b>FMCP</b><i></i><i></i><div><span></span><span></span></div></div></div><span class="web-glow"></span></div>
+            <div class="project-content"><div class="project-type">PRODUCT / WEB PLATFORM</div><h3>FMCP Labs</h3><p>Espacio de desarrollo independiente para productos, herramientas digitales y soluciones web. Separado del laboratorio técnico, pero conectado por la misma curiosidad.</p><div class="tag-list"><button type="button" data-filter="software">Web</button><button type="button" data-filter="software">Next.js</button><button type="button" data-filter="software">TypeScript</button></div><div class="project-links"><a href="https://fmcplabs.com/" target="_blank" rel="noopener noreferrer">Visitar web <span>↗</span></a></div></div>
+          </article>
+          <article class="project-card reveal" data-category="experiments" data-tags="javascript canvas game browser">
+            <div class="project-card-top"><span class="project-index">04 / PLAYGROUND</span><span class="project-state"><i></i> DEMO</span></div>
+            <div class="project-visual doom-visual" aria-hidden="true"><div class="doom-scan"></div><div class="doom-cross">+</div><div class="doom-readout">LEVEL 01<br>SECTOR: LAB<br>STATUS: RUNNING</div><div class="doom-pixel"></div></div>
+            <div class="project-content"><div class="project-type">BROWSER GAME / EXPERIMENT</div><h3>MICRODOOM</h3><p>Un experimento jugable para navegador. Código, controles, lógica de juego y una excusa perfectamente razonable para no cerrar la pestaña.</p><div class="tag-list"><button type="button" data-filter="experiments">JavaScript</button><button type="button" data-filter="experiments">Canvas</button><button type="button" data-filter="experiments">Game dev</button></div><div class="project-links"><a href="./play/">Jugar ahora <span>↗</span></a><a href="https://github.com/xlfr4n/xLFr4n/tree/main/play" target="_blank" rel="noopener noreferrer">Código <span>↗</span></a></div></div>
+          </article>
+          <article class="project-card reveal" data-category="software" data-tags="python data habbo automation">
+            <div class="project-card-top"><span class="project-index">05 / AUTOMATION</span><span class="project-state"><i></i> PÚBLICO</span></div>
+            <div class="project-visual radar-data-visual" aria-hidden="true"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="data-caption">SIGNAL / TRACK / ALERT</div></div>
+            <div class="project-content"><div class="project-type">DATA / AUTOMATION</div><h3>Habbo Furni Radar</h3><p>Proyecto para seguir datos y novedades de Habbo Collectibles, reducir duplicados y organizar avisos automáticos.</p><div class="tag-list"><button type="button" data-filter="software">Python</button><button type="button" data-filter="software">Data</button><button type="button" data-filter="software">Automation</button></div><div class="project-links"><a href="https://github.com/xlfr4n/xLFr4n-Habbo-Furni-Radar" target="_blank" rel="noopener noreferrer">Repositorio <span>↗</span></a></div></div>
+          </article>
+        </div>
+        <aside class="bildu-note reveal" aria-label="Bildu8, comité de calidad no oficial">
+          <div class="bildu-note-art" aria-hidden="true"><div class="bildu-orbit"></div><div class="bildu-face"><span class="bildu-eye eye-left"></span><span class="bildu-eye eye-right"></span><span class="bildu-smile"></span></div><span class="bildu-star star-one">✳</span></div>
+          <div class="bildu-note-copy"><span class="project-type">INTERNAL QA / NO OFICIAL</span><h3>Bildu8 ha entrado en la sala.</h3><p>Su checklist sigue teniendo un único punto: «¿Esto impresiona?». La auditoría continúa. La paciencia del equipo, no tanto.</p></div>
+          <div class="bildu-note-verdict"><span>DICTAMEN</span><strong>“Necesito más pruebas.”</strong></div>
+        </aside>
+        <p class="empty-state" id="empty-projects" hidden>No hay proyectos en esta categoría todavía. Bildu8 recomienda no inventarlos.</p>
+      </section>
+
+      <section class="osint-feature" id="osint" aria-labelledby="osint-title">
+        <div class="osint-grid section-wrap">
+          <div class="osint-copy reveal"><div class="eyebrow">FOCUS AREA <span class="eyebrow-sep">/</span> 02</div><h2 id="osint-title">OSINT, pero con<br><span class="text-gradient">los pies en la tierra.</span></h2><p>xLFr4n-OSINT no pretende sustituir a todas las herramientas del ecosistema. Su valor está en conectar proveedores, normalizar resultados y mantener la pista de cómo se obtuvo cada hallazgo.</p><a class="button button-primary" href="https://github.com/xlfr4n/xLFr4n-OSINT" target="_blank" rel="noopener noreferrer">Explorar xLFr4n-OSINT <span>↗</span></a></div>
+          <div class="osint-flow reveal" aria-label="Flujo de trabajo OSINT"><div class="flow-step"><span>01</span><div><b>Fuente pública</b><small>Proveedor / endpoint</small></div><i>↘</i></div><div class="flow-step"><span>02</span><div><b>Observación</b><small>Dato normalizado</small></div><i>↘</i></div><div class="flow-step"><span>03</span><div><b>Evidencia</b><small>Origen y fecha</small></div><i>↘</i></div><div class="flow-step flow-step-final"><span>04</span><div><b>Interpretación</b><small>Conclusión revisable</small></div><i>✓</i></div><div class="flow-footnote">Una pista no es una conclusión. Verificar siempre.</div></div>
+        </div>
+      </section>
+
+      <section class="section-wrap research-section" aria-labelledby="research-title">
+        <div class="section-heading reveal"><div><div class="eyebrow">FIELD NOTES <span class="eyebrow-sep">/</span> 03</div><h2 id="research-title">Lo que aprendo,<br><span class="text-gradient">lo documento.</span></h2></div><p>Notas técnicas, metodología y análisis de laboratorio. Sin publicar objetivos privados ni convertir hipótesis en hallazgos.</p></div>
+        <a class="research-card reveal" href="./writeups/osint-provenance/">
+          <div class="research-card-number">NOTE_001</div><div class="research-card-main"><span class="research-category">OSINT / ARQUITECTURA</span><h3>De una consulta a una evidencia que se puede revisar</h3><p>Cómo organizar proveedores, hallazgos y procedencia para que una investigación no termine en una carpeta llena de capturas sin contexto.</p><div class="research-meta"><span>Nota de ingeniería</span><i></i><span>Documentación pública</span></div></div><span class="research-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="research-footer"><span>¿El siguiente artículo? Primero investigar. Después publicar.</span><a href="./writeups/">Ver bitácora completa <span>↗</span></a></div>
+      </section>
+
+      <section class="method-section" id="metodo" aria-labelledby="method-title">
+        <div class="section-wrap">
+          <div class="section-heading reveal"><div><div class="eyebrow">OPERATING PRINCIPLES <span class="eyebrow-sep">/</span> 04</div><h2 id="method-title">Menos humo.<br><span class="text-gradient">Más método.</span></h2></div><p>Un laboratorio técnico también debe saber explicar qué ha comprobado y qué sigue siendo una incógnita.</p></div>
+          <div class="method-grid">
+            <article class="method-item reveal"><span>01</span><h3>Entender</h3><p>Leer el contexto, delimitar el objetivo y separar datos, supuestos e hipótesis.</p></article>
+            <article class="method-item reveal"><span>02</span><h3>Construir</h3><p>Resolver el problema con la menor complejidad razonable y sin añadir dependencias por postureo.</p></article>
+            <article class="method-item reveal"><span>03</span><h3>Comprobar</h3><p>Reproducir los casos importantes, revisar errores y reconocer las limitaciones.</p></article>
+            <article class="method-item reveal"><span>04</span><h3>Documentar</h3><p>Dejar pasos, procedencia y contexto para que otra persona pueda revisar el resultado.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="method-title">
-        <div class="section-head">
-          <h2 id="method-title">Cómo suelo trabajar</h2>
-          <p>Entender → construir → comprobar → documentar</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <div class="tag">01 / ENTENDER</div>
-            <h3>Mirar antes de tocar.</h3>
-            <p>Reviso el contexto, reproduzco el problema cuando puedo y separo los hechos de las suposiciones.</p>
-          </article>
-          <article class="card">
-            <div class="tag">02 / CONSTRUIR</div>
-            <h3>Resolver lo necesario.</h3>
-            <p>Busco una solución útil y mantenible, sin añadir complejidad por aparentar más de lo que hace falta.</p>
-          </article>
-          <article class="card">
-            <div class="tag">03 / COMPROBAR</div>
-            <h3>Verificar el resultado.</h3>
-            <p>Pruebo los recorridos importantes, reviso los fallos y documento las limitaciones que siguen pendientes.</p>
-          </article>
-        </div>
+      <section class="contact-section section-wrap" id="contacto" aria-labelledby="contact-title">
+        <div class="contact-panel reveal"><div class="contact-orbit" aria-hidden="true"></div><div class="eyebrow">OPEN CHANNEL <span class="eyebrow-sep">/</span> 05</div><h2 id="contact-title">¿Hablamos de<br><span class="text-gradient">algo interesante?</span></h2><p>Proyectos, colaboración técnica o una conversación sobre seguridad, automatización y desarrollo.</p><div class="contact-actions"><a class="button button-primary" href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a class="button button-quiet" href="https://fmcplabs.com/" target="_blank" rel="noopener noreferrer">FMCP Labs <span>↗</span></a></div></div>
       </section>
     </main>
 
-    <footer class="footer">
-      <span><span class="sig" aria-hidden="true">⚡</span> xLFr4n</span>
-      <span>Curiosidad, trabajo constante y soluciones útiles.</span>
-      <span>© <span data-year>2026</span></span>
-    </footer>
+    <footer class="site-footer section-wrap"><a class="footer-brand" href="./"><span>⚡</span> xLFr4n</a><p>Curiosidad técnica. Trabajo constante. Resultados comprobables.</p><div class="footer-links"><a href="./writeups/">Investigaciones</a><a href="./status/">Proyectos</a><a href="./terminal/">Terminal</a><a href="https://github.com/xlfr4n" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><small>© <span data-year>2026</span> xLFr4n · Hecho para aprender, no para aparentar.</small></footer>
   </div>
-  <script src="./assets/xlfr4n.js"></script>
+  <script src="./assets/xlfr4n.js" defer></script>
 </body>
 </html>
