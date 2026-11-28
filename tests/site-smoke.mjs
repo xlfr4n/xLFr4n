@@ -59,7 +59,7 @@ assert.ok(play.includes('rel="canonical"'), 'MICRODOOM must have a canonical URL
 
 assert.ok(read('terminal/terminal.js').includes("loadJson('../data/projects.json')") && read('terminal/terminal.js').includes("loadJson('../data/evidence.json')"), 'terminal must consume shared project and evidence data');
 
-assert.equal((home.match(/<section\\b/g) || []).length, 5, 'home must contain exactly five primary sections');
+assert.equal((home.match(/<section\b/g) || []).length, 5, 'home must contain exactly five primary sections');
 assert.ok(home.includes('./evidencia/#stack-burp') && home.includes('./evidencia/#stack-nmap') && home.includes('./evidencia/#stack-wireshark') && home.includes('./evidencia/#stack-python'), 'stack entries must link to their evidence records');
 assert.ok(projectsPage.includes('xLFr4n-OSINT') && projectsPage.includes('REPO PRIVADO') && !projectsPage.includes('Bildu8'), 'project register must group projects and distinguish private repos');
 assert.ok(evidencePage.includes('id="stack-burp"') && evidencePage.includes('id="stack-nmap"') && evidencePage.includes('id="stack-wireshark"') && evidencePage.includes('id="stack-python"'), 'stack evidence anchors must exist');
