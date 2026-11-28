@@ -68,7 +68,7 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
- for both category chips and technology chips.
+  // Project filtering works for category chips and technology chips.
   const projectGrid = doc.querySelector('#project-grid');
   const count = doc.querySelector('#project-count');
   const empty = doc.querySelector('#empty-projects');
