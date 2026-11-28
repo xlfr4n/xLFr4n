@@ -29,7 +29,7 @@ assert.ok(home.includes('profile.hackthebox.com/profile/01a0a640-d278-7014-8810-
 assert.ok(!home.includes('data-network') && !home.includes('data-typewriter') && home.includes('id="sobre-mi"'), 'hero must remain static and accessible');
 assert.ok(home.includes('id="stack"') && home.includes('id="writeups"') && home.includes('data-copy-email'), 'stack, writeups and contact CTA must be present');
 assert.ok(css.includes('.hero-network') && css.includes('.htb-badge') && css.includes('.stack-grid'), 'new design components must be styled');
-assert.ok(js.includes('xlfr4n-theme') && js.includes('navigator.clipboard') && js.includes('requestAnimationFrame'), 'theme, clipboard and canvas behaviors must exist');
+assert.ok(js.includes('xlfr4n-theme') && js.includes('navigator.clipboard'), 'theme persistence and clipboard behavior must exist');
 console.log('xLFr4n site smoke: PASS');
 
 assert.ok(!home.includes('fonts.googleapis.com') && !css.includes('fonts.googleapis.com'), 'site must not load Google Fonts');
