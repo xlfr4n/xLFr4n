@@ -44,3 +44,7 @@ assert.ok(home.includes('id="project-search"'), 'project search control must exi
 assert.ok(writeups.includes('id="writeup-search"') && writeups.includes('data-writeup-filter'), 'writeup search and filters must exist');
 assert.ok(js.includes('command-dialog') && js.includes('Ctrl') === false && js.includes('openPalette'), 'global command palette must be implemented');
 assert.ok(js.includes('history.replaceState') && js.includes('filter='), 'project filters must persist in the URL hash');
+
+assert.ok(home.includes('application/ld+json') && home.includes('ProfilePage'), 'home must expose truthful Person/ProfilePage structured data');
+assert.ok(article.includes('datePublished') && article.includes('dateModified'), 'writeup must expose Article publication metadata');
+assert.ok(play.includes('rel="canonical"'), 'MICRODOOM must have a canonical URL');

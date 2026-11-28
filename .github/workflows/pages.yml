@@ -22,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Run site regression tests
-        run: node tests/site-smoke.mjs && node tests/microdoom-static.mjs
+        run: node --check assets/xlfr4n.js && node --check terminal/terminal.js && node tests/site-smoke.mjs && node tests/microdoom-static.mjs
       - name: Validate required files and local links
         shell: python
         run: |
