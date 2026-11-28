@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Run site regression tests
+        run: node tests/site-smoke.mjs && node tests/microdoom-static.mjs
       - name: Validate required files and local links
         shell: python
         run: |

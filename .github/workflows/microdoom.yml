@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - main
-      - feat/microdoom-complete-core
+    paths:
+      - play/**
+      - tests/microdoom-static.mjs
+      - tests/microdoom-browser.mjs
+      - .github/workflows/microdoom.yml
   pull_request:
     paths:
       - play/**

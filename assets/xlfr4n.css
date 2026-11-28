@@ -74,3 +74,6 @@ h1,h2,h3{font-family:var(--mono)}
 .hero-actions .button-primary:hover{background:linear-gradient(120deg,#0891b2,#0e7490)}
 .hero-actions .button-quiet{border-color:rgba(34,211,238,.48);background:rgba(34,211,238,.025)}
 @media(max-width:720px){.hero h1{font-size:clamp(36px,9vw,58px)}}
+
+/* Reduced-motion portfolio hero: no fake console states or animated network. */
+.hero-proof-panel{transform:none!important}

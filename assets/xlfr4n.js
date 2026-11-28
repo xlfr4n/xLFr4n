@@ -68,22 +68,7 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  // Rotate a short list of disciplines without moving or hiding the main message.
-  const rotator = doc.querySelector('[data-rotator]');
-  if (rotator && !reducedMotion) {
-    const phrases = ['OSINT con trazabilidad', 'Linux y sistemas', 'desarrollo con criterio', 'seguridad en laboratorios autorizados'];
-    let index = 0;
-    window.setInterval(() => {
-      index = (index + 1) % phrases.length;
-      rotator.style.opacity = '0';
-      window.setTimeout(() => {
-        rotator.textContent = phrases[index];
-        rotator.style.opacity = '1';
-      }, 240);
-    }, 3600);
-  }
-
-  // Project filtering works for both category chips and technology chips.
+ for both category chips and technology chips.
   const projectGrid = doc.querySelector('#project-grid');
   const count = doc.querySelector('#project-count');
   const empty = doc.querySelector('#empty-projects');
@@ -151,62 +136,7 @@
     themeButton.addEventListener('click', () => applyTheme(doc.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
   }
 
-  const typewriter = doc.querySelector('[data-typewriter]');
-  if (typewriter && !reducedMotion) {
-    const phrase = typewriter.textContent.trim();
-    typewriter.setAttribute('aria-label', phrase);
-    typewriter.textContent = '';
-    let pos = 0;
-    const typeNext = () => {
-      pos += 1;
-      typewriter.textContent = phrase.slice(0, pos);
-      if (pos < phrase.length) window.setTimeout(typeNext, 68);
-    };
-    window.setTimeout(typeNext, 280);
-  }
-
-  const networkCanvas = doc.querySelector('[data-network]');
-  if (networkCanvas && !reducedMotion) {
-    const ctx = networkCanvas.getContext('2d', { alpha: true });
-    if (ctx) {
-      let width=0,height=0,particles=[],frame=0,inView=true;
-      const resize=()=>{
-        const rect=networkCanvas.getBoundingClientRect();
-        width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-        const ratio=Math.min(window.devicePixelRatio||1,1.5);
-        networkCanvas.width=Math.round(width*ratio);networkCanvas.height=Math.round(height*ratio);
-        ctx.setTransform(ratio,0,0,ratio,0,0);
-        const total=Math.min(56,Math.max(20,Math.round(width*height/22000)));
-        particles=Array.from({length:total},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22}));
-      };
-      const draw=()=>{
-        frame=0;if(!inView||doc.hidden)return;
-        ctx.clearRect(0,0,width,height);
-        particles.forEach((p,i)=>{
-          p.x+=p.vx;p.y+=p.vy;
-          if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;
-          for(let j=i+1;j<particles.length;j+=1){
-            const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-            if(d<138){ctx.strokeStyle='rgba(34,211,238,'+((1-d/138)*.19)+')';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
-          }
-          ctx.fillStyle='rgba(147,224,255,.72)';ctx.beginPath();ctx.arc(p.x,p.y,1.25,0,Math.PI*2);ctx.fill();
-        });
-        frame=window.requestAnimationFrame(draw);
-      };
-      const start=()=>{if(!frame&&inView&&!doc.hidden)frame=window.requestAnimationFrame(draw);};
-      const stop=()=>{if(frame)window.cancelAnimationFrame(frame);frame=0;};
-      resize();
-      if('IntersectionObserver' in window){
-        const observerCanvas=new IntersectionObserver((entries)=>{inView=entries.some((entry)=>entry.isIntersecting);if(inView)start();else stop();},{threshold:.01});
-        observerCanvas.observe(networkCanvas);
-      }
-      window.addEventListener('resize',()=>{resize();start();},{passive:true});
-      doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop();else start();});
-      start();
-    }
-  }
-
-  const copyButtons=[...doc.querySelectorAll('[data-copy-email]')];
+[...doc.querySelectorAll('[data-copy-email]')];
   let toast=doc.querySelector('#copy-toast');
   if(copyButtons.length&&!toast){
     toast=doc.createElement('div');toast.id='copy-toast';toast.className='copy-toast';
