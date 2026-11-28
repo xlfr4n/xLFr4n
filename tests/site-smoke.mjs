@@ -25,9 +25,12 @@ assert.ok(article.includes('No es automáticamente'), 'OSINT note must preserve 
 assert.ok(terminal.includes("bildu8:['"), 'terminal must expose the Bildu8 easter egg');
 assert.ok(terminal.includes("writeups:['"), 'terminal must link the writeups section');
 assert.ok(status.includes('xLFr4n-OSINT') && status.includes('FMCP Labs'), 'project register must keep principal projects');
-assert.ok(home.includes('htb-level') && home.includes('Apprentice'), 'HTB badge must show the supplied profile details');
+assert.ok(home.includes('profile.hackthebox.com/profile/01a0a640-d278-7014-8810-1c5c3f860d44') && !home.includes('APPRENTICE'), 'HTB must link to the public profile without unverified rank data');
 assert.ok(home.includes('data-network') && home.includes('data-typewriter') && home.includes('id="sobre-mi"'), 'new hero and About section must be present');
 assert.ok(home.includes('id="stack"') && home.includes('id="writeups"') && home.includes('data-copy-email'), 'stack, writeups and contact CTA must be present');
 assert.ok(css.includes('.hero-network') && css.includes('.htb-badge') && css.includes('.stack-grid'), 'new design components must be styled');
 assert.ok(js.includes('xlfr4n-theme') && js.includes('navigator.clipboard') && js.includes('requestAnimationFrame'), 'theme, clipboard and canvas behaviors must exist');
 console.log('xLFr4n site smoke: PASS');
+
+assert.ok(!home.includes('fonts.googleapis.com') && !css.includes('fonts.googleapis.com'), 'site must not load Google Fonts');
+assert.ok(home.includes('data-tag="python"'), 'Python must use the technology tag filter');
