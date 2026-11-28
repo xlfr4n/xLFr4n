@@ -1,0 +1,1 @@
+(() => { try { const value = localStorage.getItem('xlfr4n-theme'); if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value; } catch { /* Storage may be unavailable. */ } })();
