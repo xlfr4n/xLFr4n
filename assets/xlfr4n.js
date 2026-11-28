@@ -144,7 +144,7 @@
     themeButton.addEventListener('click', () => applyTheme(doc.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
   }
 
-[...doc.querySelectorAll('[data-copy-email]')];
+  const copyButtons = [...doc.querySelectorAll('[data-copy-email]')];
   let toast=doc.querySelector('#copy-toast');
   if(copyButtons.length&&!toast){
     toast=doc.createElement('div');toast.id='copy-toast';toast.className='copy-toast';
