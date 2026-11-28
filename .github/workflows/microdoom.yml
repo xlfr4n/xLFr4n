@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - play/**
+      - assets/xlfr4n.js
       - tests/microdoom-static.mjs
       - tests/microdoom-browser.mjs
       - .github/workflows/microdoom.yml
