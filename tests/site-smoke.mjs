@@ -75,3 +75,5 @@ for (const [path,html] of [['index.html',home],['proyectos/index.html',projectsP
 
 assert.ok(reportTemplate.includes('Scope') && reportTemplate.includes('Evidencia saneada') && reportTemplate.includes('Limitaciones') && reportTemplate.includes('Mitigación'), 'professional report template must cover scope, evidence, limitations and remediation');
 assert.ok(writeups.includes('./template/'), 'writeups index must link to the report template');
+
+assert.ok(home.includes('href="./timeline/"') && home.includes('href="./evidencia/"'), "home navigation must expose timeline and evidence routes");
