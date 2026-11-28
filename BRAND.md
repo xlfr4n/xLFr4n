@@ -6,7 +6,7 @@
 
 **Name:** xLFr4n  
 **Signature:** ⚡ xLFr4n  
-**Focus:** Software · Linux · Security Research · OSINT · Automation  
+**Focus:** Security Research · Bug Bounty · Reconnaissance · OSINT · Software  
 **Tone:** technical, direct, curious, evidence-led, with the occasional dry joke.
 
 The brand describes a way of working rather than a claim of seniority:
@@ -17,14 +17,14 @@ The brand describes a way of working rather than a claim of seniority:
 
 | Token | Value | Use |
 |---|---|---|
-| Background | `#080A0F` | Main canvas |
-| Panel | `#101620` | Cards and surfaces |
-| Text | `#F2F4F7` | Primary text |
-| Muted | `#929CAB` | Secondary text |
-| Red | `#FF4052` | Signals, links and focus |
-| Red soft | `#FF7180` | Highlights |
-| Cyan | `#83D7DF` | Technical secondary accent |
-| Green | `#80D9A8` | Positive/ready states only |
+| Background | `#070B10` | Main canvas |
+| Panel | `#0D141C` | Cards and surfaces |
+| Text | `#E8EEF4` | Primary text |
+| Muted | `#8A97A6` | Secondary text |
+| Cyan | `#4FD8E8` | Primary accent, links and focus |
+| Cyan soft | `#4FD8E8` | Highlights |
+| Cyan | `#60A5FA` | Technical secondary accent |
+| Green | `#3DDC97` | Positive/ready states only |
 
 The visual language should feel like a personal engineering lab: deep dark surfaces, precise spacing, restrained signal accents, monospaced metadata and subtle motion with reduced-motion support.
 
@@ -32,7 +32,7 @@ The visual language should feel like a personal engineering lab: deep dark surfa
 
 - Prefer real information over decorative metrics.
 - Label public repositories, experiments and private work clearly.
-- Use red as a signal, not as the color of every element.
+- Use cyan as the primary signal; reserve red for alerts and errors.
 - Preserve keyboard navigation and visible focus.
 - Respect `prefers-reduced-motion`.
 - Keep mobile layouts first-class.

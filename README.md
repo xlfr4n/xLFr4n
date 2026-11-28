@@ -24,10 +24,12 @@ La idea es sencilla: enseñar proyectos y metodología con una presentación cui
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Presentación, proyectos filtrables, enfoque OSINT y metodología. |
-| `/status/` | Registro de proyectos y enlaces públicos. |
+| `/proyectos/` | Registro de proyectos y enlaces públicos.
+| `/evidencia/` | Registro de fuentes y evidencias verificables. |
 | `/writeups/` | Bitácora de notas técnicas e investigaciones publicables. |
 | `/writeups/osint-provenance/` | Nota de ingeniería sobre procedencia y evidencia en xLFr4n-OSINT. |
-| `/terminal/` | Terminal interactiva de demostración; no ejecuta comandos del sistema. |
+| `/terminal/` | Terminal interactiva de demostración; no ejecuta comandos del sistema.
+| `/feed.xml` | Feed Atom de publicaciones. |
 | `/play/` | MICRODOOM, experimento jugable para navegador. |
 
 ## Desarrollo local
@@ -60,6 +62,6 @@ node tests/microdoom-static.mjs
 
 ## Identidad
 
-La web utiliza un tema oscuro con acentos rojos, tipografía de sistema y detalles monoespaciados. Las animaciones son decorativas y discretas; la información y los enlaces siguen teniendo prioridad.
+La web utiliza un tema oscuro con acentos cian y verde, tipografía de sistema y detalles monoespaciados. No depende de Google Fonts. Las animaciones son decorativas y discretas; la información y los enlaces siguen teniendo prioridad.
 
 **Pruebas antes que promesas.**
