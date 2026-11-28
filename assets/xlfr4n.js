@@ -24,22 +24,32 @@
   const menuButton = doc.querySelector('.menu-toggle');
   const navigation = doc.querySelector('#primary-nav');
   if (menuButton && navigation) {
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = false) => {
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.setAttribute('aria-label', 'Abrir navegación');
       navigation.classList.remove('is-open');
+      doc.body.classList.remove('menu-open');
+      if (restoreFocus) menuButton.focus();
     };
     menuButton.addEventListener('click', () => {
       const opening = menuButton.getAttribute('aria-expanded') !== 'true';
       menuButton.setAttribute('aria-expanded', String(opening));
       menuButton.setAttribute('aria-label', opening ? 'Cerrar navegación' : 'Abrir navegación');
       navigation.classList.toggle('is-open', opening);
+      doc.body.classList.toggle('menu-open', opening && window.matchMedia('(max-width: 720px)').matches);
+      if (opening && window.matchMedia('(max-width: 720px)').matches) {
+        const firstLink = navigation.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
     });
     navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-    doc.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+    doc.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true); });
     doc.addEventListener('click', (event) => {
       if (menuButton.getAttribute('aria-expanded') === 'true' && !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
     });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 720 && menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+    }, { passive: true });
   }
 
   // Reveal motion is progressive enhancement; content remains visible without JS/Observer.
