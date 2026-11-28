@@ -33,7 +33,7 @@
 - Validador de archivos y enlaces locales de Pages: correcto.
 - MICRODOOM Browser smoke: debe considerarse según la ejecución más reciente; no se modificó `play/microdoom.js`.
 
-## Pendiente antes de considerar el rediseño completo
+## Fase de URL raíz\n\n- Confirmado que `/xLFr4n/` aparece porque el repositorio actual es un sitio de proyecto.\n- Confirmada la disponibilidad del nombre especial `xlfr4n.github.io`.\n- Auditoría de rutas terminada: enlaces internos mayoritariamente relativos; canonicals, sitemap, feed, robots, security.txt y base de 404 requieren cambio en el nuevo repositorio.\n- Estrategia seleccionada: crear un nuevo repositorio público `xlfr4n.github.io` y conservar el actual hasta validar el sitio raíz. Detalles en `docs/MIGRACION-GITHUB-PAGES-ROOT.md`.\n\n## Pendiente antes de considerar el rediseño completo
 
 1. Terminar CSP: retirar estilos inline restantes de páginas, 404 y MICRODOOM; documentar excepciones y probar en navegador.
 2. Añadir imagen OG real de 1200×630 y completar Twitter Cards.

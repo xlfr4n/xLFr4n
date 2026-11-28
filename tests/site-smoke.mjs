@@ -77,3 +77,5 @@ assert.ok(reportTemplate.includes('Scope') && reportTemplate.includes('Evidencia
 assert.ok(writeups.includes('./template/'), 'writeups index must link to the report template');
 
 assert.ok(home.includes('href="./timeline/"') && home.includes('href="./evidencia/"'), "home navigation must expose timeline and evidence routes");
+
+assert.ok(play.includes('href="../proyectos/"') && !play.includes('href="../status/"'), 'MICRODOOM project link must point directly to the projects register');
