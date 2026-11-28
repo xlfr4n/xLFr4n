@@ -7,7 +7,7 @@
 [![Website](https://img.shields.io/badge/WEB-EXPLORAR-FF4052?style=for-the-badge&labelColor=101620)](https://xlfr4n.github.io/xLFr4n/)
 [![GitHub](https://img.shields.io/badge/GITHUB-REPOSITORIOS-252A34?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xlfr4n?tab=repositories)
 
-Desarrollo de software · Linux · Seguridad · OSINT · Automatización
+Security Research · Bug Bounty · Reconnaissance · OSINT · Desarrollo
 
 </div>
 
@@ -23,10 +23,10 @@ La idea es sencilla: enseñar proyectos y metodología con una presentación cui
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Presentación, proyectos filtrables, enfoque OSINT y metodología. |
+| `/` | Hero, evidencias, proyectos, stack, Writeups y contacto. |
 | `/proyectos/` | Registro de proyectos y enlaces públicos.
 | `/evidencia/` | Registro de fuentes y evidencias verificables. |
-| `/writeups/` | Bitácora de notas técnicas e investigaciones publicables. |
+| `/writeups/` | Notas técnicas, laboratorios e investigaciones publicables. |
 | `/writeups/osint-provenance/` | Nota de ingeniería sobre procedencia y evidencia en xLFr4n-OSINT. |
 | `/terminal/` | Terminal interactiva de demostración; no ejecuta comandos del sistema.
 | `/feed.xml` | Feed Atom de publicaciones. |

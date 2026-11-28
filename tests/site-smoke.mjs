@@ -49,3 +49,5 @@ assert.ok(js.includes('history.replaceState') && js.includes('filter='), 'projec
 assert.ok(home.includes('application/ld+json') && home.includes('ProfilePage'), 'home must expose truthful Person/ProfilePage structured data');
 assert.ok(article.includes('datePublished') && article.includes('dateModified'), 'writeup must expose Article publication metadata');
 assert.ok(play.includes('rel="canonical"'), 'MICRODOOM must have a canonical URL');
+
+assert.ok(read('terminal/terminal.js').includes("loadJson('../data/projects.json')") && read('terminal/terminal.js').includes("loadJson('../data/evidence.json')"), 'terminal must consume shared project and evidence data');

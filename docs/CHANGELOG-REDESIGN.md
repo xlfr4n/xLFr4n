@@ -38,7 +38,7 @@
 1. Terminar CSP: retirar estilos inline restantes de páginas, 404 y MICRODOOM; documentar excepciones y probar en navegador.
 2. Añadir imagen OG real de 1200×630 y completar Twitter Cards.
 3. Completar metadatos de todas las rutas secundarias.
-4. Convertir terminal para consumir todos los JSON compartidos y validar comandos.
+4. Completar la terminal para consumir el resto de JSON y validar comandos y estados de carga.
 5. Mostrar las herramientas sin evidencia como pendientes de documentación; vincular solo Python al repositorio verificable.
 6. Añadir una capa de datos de GitHub con fecha de snapshot solo si se puede mantener sin Actions innecesarias.
 7. Añadir pruebas Playwright/axe y mediciones Lighthouse en anchos 320–1440 px; no se han medido todavía LCP/CLS/INP ni puntuaciones Lighthouse.
